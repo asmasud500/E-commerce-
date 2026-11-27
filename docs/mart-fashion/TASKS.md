@@ -7,7 +7,7 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 - [x] SETUP-02 Create feature/mart-fashion from main — DONE
 - [x] DOC-01 Push seven planning documents — DONE
 - [x] DOC-02 Align authorization and phase gates — DONE
-- [x] DOC-03 Add persistent handoff/footprint files — DONE
+- [x] DOC-03 Add persistent handoff/footprint files — DONE\n- [x] DOC-04 Add AI_HANDOFF.md and CODEMAP.md — DONE
 
 ## Repository audit
 - [x] AUDIT-01 Map storefront routes/shared components — DONE
