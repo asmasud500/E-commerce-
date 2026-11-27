@@ -124,9 +124,9 @@ export async function generateMetadata():Promise<Metadata>{
     const s=await db.storeSetting.findUnique({where:{id:"store"}});
     const storeName=String(s?.storeName||"MART Fashion");
     return {title:String(s?.seoTitle||storeName+" | Clothing, footwear & everyday style"),description:String(s?.seoDescription||s?.tagline||"Explore curated clothing, footwear and accessories with easy shopping across Bangladesh."),keywords:String(s?.seoKeywords||"").split(",").map((x:string)=>x.trim()).filter(Boolean)};
-  }catch{return {title:"MART Fashion | Clothing, footwear & everyday style",description:"Quality products, simple shopping across Bangladesh."}}
+  }catch{return {title:"MART Fashion | Clothing, footwear & everyday style",description:"Explore curated clothing, footwear and accessories with easy shopping across Bangladesh."}}
 }
-export default async function Home(){
+// MART-FASHION IMP-01: fashion-first fallback content; all catalog data remains live and admin-controlled.\nexport default async function Home(){
   const {categories,flash,flashEndsAt,forYou,trending,arrivals,stores,banners,settings,flashImages,newImages}=await loadHome();
   const hasFlash=flash.length>0;
   const quickHref=(q:typeof QUICK[number])=>q.fallback&&!(q.label==="Limited-time styles"&&hasFlash)?q.fallback:q.href;
@@ -241,7 +241,7 @@ export default async function Home(){
               <div className="hp-center"><Link href="/products" className="hp-btn hp-btn-line">See all products <Icon name="arrowRight" size={18}/></Link></div>
             </>
           ):(
-            <div className="hp-card hp-empty"><h3>Products are on their way</h3><p>New items will show up here as soon as they are added to the catalog.</p></div>
+            <div className="hp-card hp-empty"><h3>New styles are on their way</h3><p>New clothing and accessories will appear here as soon as they are added to the catalog.</p></div>
           )}
         </section>}
       </main>
