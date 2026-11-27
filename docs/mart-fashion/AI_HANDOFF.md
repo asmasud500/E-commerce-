@@ -25,7 +25,7 @@
 - CI workflow push filter was extended to include this feature branch. No CI result has been verified yet.
 
 ## Next exact tasks
-1. Run the full existing security suite, TypeScript check, Next build and Cloudflare build in an isolated environment with no production credentials/data. Only IMP-03 helper tests (5/5) and helper-only strict TypeScript compile have passed so far.
+1. Run the full existing security suite, TypeScript check, Next build and Cloudflare build in an isolated environment with no production credentials/data. Only IMP-03 helper tests (5/5) and helper-only strict TypeScript compile have passed so far. Commands are recorded in PROGRESS.md.
 2. Finish the gap analysis and prioritize work.
 3. Obtain the complete Runway source brief, native catalog JSON, exact product-to-look mapping, prices, variants, shop URLs and missing JavaScript sections. The prior brief was truncated after part of section 5.3 and user explicitly required exact source values; do not invent any.
 4. Once complete source data is available, implement the isolated Try the Look component and connect it to existing product/variant IDs and checkout quote validation.
