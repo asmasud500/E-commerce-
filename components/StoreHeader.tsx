@@ -10,6 +10,7 @@ type Cat={name:string;slug:string};
 export default function StoreHeader({categories}:{categories?:Cat[]}){
   const [count,setCount]=useState(0);
   const [cats,setCats]=useState<Cat[]>(categories||[]);
+  // MART-FASHION IMP-02: fallback label only; storefront settings remain authoritative.
   const [storeName,setStoreName]=useState("MART Fashion");
   const [logoUrl,setLogoUrl]=useState("");
   const [searchPlaceholder,setSearchPlaceholder]=useState("Search for products, brands and more");
