@@ -13,6 +13,7 @@ export const dynamic="force-dynamic";
 const num=(v:any)=>v==null||v===""?null:Number(v);
 const hasAvailableStock=(p:any)=>Array.isArray(p.variants)&&p.variants.length>0?p.variants.some((v:any)=>Number(v.stock)>0):Number(p.stock)>0;
 
+// MART-FASHION IMP-03: dynamic size/colour filters operate on live in-stock variant options.
 export default async function ProductsPage({searchParams}:{searchParams:Promise<{q?:string;category?:string;featured?:string;sort?:string;delivery?:string;size?:string;colour?:string;color?:string}>}) {
   const sp=await searchParams;
   const q=sp.q?.trim()||"";
