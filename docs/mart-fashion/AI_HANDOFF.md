@@ -20,7 +20,8 @@
 - Existing product variants are JSON-backed and supported by helpers/admin UI.
 - Existing checkout quote and order stock reservation flow validates and updates selected variant stock; do not replace this with a second inventory system.
 - IMP-01: homepage fallback content updated for fashion positioning. Status NEEDS REVIEW; tests not yet run.
-- IMP-02: MART Fashion fallback brand name/tagline and editorial/square/sharp defaults updated. Status NEEDS REVIEW; full app validation pending.\n- IMP-03: in-stock size/colour filters added to listing; product card price uses matching variants. Isolated Node tests 5/5 pass; full app validation pending.
+- IMP-02: MART Fashion fallback brand name/tagline and editorial/square/sharp defaults updated. Status NEEDS REVIEW; full app validation pending.
+- IMP-03: in-stock size/colour filters added to listing; product card price uses matching variants. Isolated Node tests 5/5 pass; full app validation pending.
 - CI workflow push filter was extended to include this feature branch. No CI result has been verified yet.
 
 ## Next exact tasks
