@@ -6,18 +6,21 @@ import {Icon} from "@/components/Icons";
 import {ProductCard,type HomeProduct} from "@/components/home/ProductCard";
 import {isFreeDelivery} from "@/lib/shipping";
 import SmartSearchSuggestions from "@/components/SmartSearchSuggestions";
+import {getFashionFilterOptions,matchesFashionVariantFilters} from "@/lib/fashion-filters";
 
 export const dynamic="force-dynamic";
 
 const num=(v:any)=>v==null||v===""?null:Number(v);
 const hasAvailableStock=(p:any)=>Array.isArray(p.variants)&&p.variants.length>0?p.variants.some((v:any)=>Number(v.stock)>0):Number(p.stock)>0;
 
-export default async function ProductsPage({searchParams}:{searchParams:Promise<{q?:string;category?:string;featured?:string;sort?:string;delivery?:string}>}) {
+export default async function ProductsPage({searchParams}:{searchParams:Promise<{q?:string;category?:string;featured?:string;sort?:string;delivery?:string;size?:string;colour?:string;color?:string}>}) {
   const sp=await searchParams;
   const q=sp.q?.trim()||"";
   const category=sp.category||"";
   const featured=sp.featured==="true";
   const freeOnly=sp.delivery==="free";
+  const sizeFilter=sp.size?.trim()||"";
+  const colourFilter=(sp.colour||sp.color)?.trim()||"";
   const sort=["price_asc","price_desc","name_asc","name_desc","newest"].includes(sp.sort||"")?String(sp.sort):"";
 
   // Firestore compatibility layer performs relations in application code.
@@ -45,6 +48,9 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
   }catch(error){
     console.error("Products page data error:",error instanceof Error?error.message:String(error));
   }
+  const {sizes:availableSizes,colours:availableColours}=getFashionFilterOptions(products);
+  const optionFilteredProducts=products.filter((p:any)=>matchesFashionVariantFilters(p,{size:sizeFilter,colour:colourFilter}));
+
   // Ratings only decorate the cards, so a failure here must not break the page.
   try{reviews=await db.review.findMany({where:{approved:true}})}catch(error){console.error("Products reviews error:",error instanceof Error?error.message:String(error))}
 
@@ -54,7 +60,7 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
   const rating=new Map<string,{sum:number;n:number}>();
   for(const r of reviews){const e=rating.get(r.productId)||{sum:0,n:0};e.sum+=Number(r.rating)||0;e.n+=1;rating.set(r.productId,e)}
 
-  let list:HomeProduct[]=products.map((p:any)=>{
+  let list:HomeProduct[]=optionFilteredProducts.map((p:any)=>{
     const regular=Number(p.price);
     const sale=num(p.salePrice),compare=num(p.compareAtPrice);
     const variantPrices=Array.isArray(p.variants)?p.variants.filter((v:any)=>Number(v.stock)>0).map((v:any)=>Number(v.salePrice!=null&&Number(v.salePrice)<Number(v.price)?v.salePrice:v.price)).filter((n:number)=>Number.isFinite(n)&&n>=0):[];
@@ -80,11 +86,11 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
 
   const href=(over:Record<string,string>)=>{
     const p=new URLSearchParams();
-    const cur:Record<string,string>={q,category,featured:featured?"true":"",sort,delivery:freeOnly?"free":"",...over};
+    const cur:Record<string,string>={q,category,featured:featured?"true":"",sort,delivery:freeOnly?"free":"",size:sizeFilter,colour:colourFilter,...over};
     for(const [k,v] of Object.entries(cur))if(v)p.set(k,v);
     const s=p.toString();return "/products"+(s?"?"+s:"");
   };
-  const title=q?`Results for “${q}”`:selectedCategory?.name||"All products";
+  const title=q?`Results for “${q}”`:selectedCategory?.name||"All styles";
 
   return <>
     <StoreHeader categories={categories.map((c:any)=>({name:c.name,slug:c.slug}))}/>
@@ -105,9 +111,9 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
         <section aria-label="Product results">
           <div className="pg-head pc-catalog-head">
             <div>
-              <span className="pc-eyebrow">DISCOVER YOUR NEXT FAVOURITE</span>
+              <span className="pc-eyebrow">THE MART FASHION EDIT</span>
               <h1>{title}</h1>
-              <p>Explore quality picks, compare prices and find the right product for you.</p>
+              <p>Explore clothing and footwear, then filter by your preferred size and colour.</p>
             </div>
             <span className="pc-results-count"><strong>{list.length}</strong> {list.length===1?"product":"products"} found</span>
           </div>
@@ -115,22 +121,26 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
             {category&&<input type="hidden" name="category" value={category}/>}
             {featured&&<input type="hidden" name="featured" value="true"/>}
             {freeOnly&&<input type="hidden" name="delivery" value="free"/>}
-            <label className="pc-search"><Icon name="search" size={18}/><input name="q" defaultValue={q} placeholder="Search products, brands and more" aria-label="Search products"/></label>
+            <label className="pc-search"><Icon name="search" size={18}/><input name="q" defaultValue={q} placeholder="Search clothing, footwear and accessories" aria-label="Search products"/></label>
+            {availableSizes.length>0&&<select name="size" defaultValue={sizeFilter} aria-label="Filter by size"><option value="">All sizes</option>{availableSizes.map(value=><option key={value} value={value}>{value}</option>)}</select>}
+            {availableColours.length>0&&<select name="colour" defaultValue={colourFilter} aria-label="Filter by colour"><option value="">All colours</option>{availableColours.map(value=><option key={value} value={value}>{value}</option>)}</select>}
             <select name="sort" defaultValue={sort} aria-label="Sort products"><option value="">Featured first</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="name_asc">Name: A to Z</option><option value="name_desc">Name: Z to A</option><option value="newest">Newest arrivals</option></select>
-            <button className="pg-btn" type="submit"><Icon name="search" size={16}/> Find products</button>
+            <button className="pg-btn" type="submit"><Icon name="search" size={16}/> Find styles</button>
           </form>
           {q&&<SmartSearchSuggestions query={q}/>}
-          {(q||category||featured||freeOnly||sort)&&<div className="pc-active-filters" aria-label="Active filters">
+          {(q||category||featured||freeOnly||sort||sizeFilter||colourFilter)&&<div className="pc-active-filters" aria-label="Active filters">
             <span>Active filters</span>
             {q&&<Link href={href({q:""})} className="pc-filter-chip">Search: {q} <b aria-hidden="true">×</b></Link>}
             {category&&<Link href={href({category:""})} className="pc-filter-chip">{selectedCategory?.name||"Category"} <b aria-hidden="true">×</b></Link>}
             {featured&&<Link href={href({featured:""})} className="pc-filter-chip">Featured <b aria-hidden="true">×</b></Link>}
             {freeOnly&&<Link href={href({delivery:""})} className="pc-filter-chip">Free delivery <b aria-hidden="true">×</b></Link>}
+            {sizeFilter&&<Link href={href({size:""})} className="pc-filter-chip">Size: {sizeFilter} <b aria-hidden="true">×</b></Link>}
+            {colourFilter&&<Link href={href({colour:""})} className="pc-filter-chip">Colour: {colourFilter} <b aria-hidden="true">×</b></Link>}
             {sort&&<Link href={href({sort:""})} className="pc-filter-chip">{sort==="price_asc"?"Price: low to high":sort==="price_desc"?"Price: high to low":sort==="name_asc"?"Name: A to Z":sort==="name_desc"?"Name: Z to A":"Newest arrivals"} <b aria-hidden="true">×</b></Link>}
             <Link href="/products" className="pc-clear-filters">Clear all</Link>
           </div>}
           {list.length===0
-            ?<div className="pg-card pg-empty"><span className="pg-empty-ic"><Icon name="search" size={26}/></span><h2>No products found</h2><p>Try a different search or browse another category.</p><Link href="/products" className="pg-btn">Clear filters</Link></div>
+            ?<div className="pg-card pg-empty"><span className="pg-empty-ic"><Icon name="search" size={26}/></span><h2>No styles found</h2><p>Try another size or colour, or browse a different collection.</p><Link href="/products" className="pg-btn">Clear filters</Link></div>
             :<div className="pc-grid">{list.map(p=><ProductCard key={p.id} p={p}/>)}</div>}
         </section>
       </div>
