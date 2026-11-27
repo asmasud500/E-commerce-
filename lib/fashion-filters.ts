@@ -1,3 +1,4 @@
+// MART-FASHION IMP-03: generic variant-option filters; values come only from in-stock catalog variants.
 export type FashionFilterKind = "size" | "colour";
 export type FashionVariantFilters = { size?: string; colour?: string };
 type VariantLike = { options?: Record<string, unknown>; stock?: unknown };
