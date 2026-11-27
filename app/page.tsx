@@ -112,39 +112,39 @@ async function loadHome(){
 }
 
 const QUICK=[
-  {icon:"bolt",label:"Flash Deals",note:"Limited-time prices",href:"#flash-sale",fallback:"/products"},
-  {icon:"ticket",label:"Vouchers",note:"Apply at checkout",href:"/cart"},
-  {icon:"store",label:"Official Stores",note:"Verified sellers",href:"#stores",fallback:"/products"},
-  {icon:"globe",label:"Global Collection",note:"Imported picks",href:"/products"},
+  {icon:"bolt",label:"Limited-time styles",note:"Special prices on selected pieces",href:"#flash-sale",fallback:"/products"},
+  {icon:"ticket",label:"Shop by category",note:"Find your everyday style",href:"/products"},
+  {icon:"store",label:"New arrivals",note:"Fresh styles, just added",href:"/products?sort=newest"},
+  {icon:"globe",label:"Trending styles",note:"Explore popular picks",href:"/products?sort=popular"},
   {icon:"truck",label:"Free Delivery",note:"Eligible products",href:"/products?delivery=free"},
 ];
 
 export async function generateMetadata():Promise<Metadata>{
   try{
     const s=await db.storeSetting.findUnique({where:{id:"store"}});
-    const storeName=String(s?.storeName||"MART Store");
-    return {title:String(s?.seoTitle||storeName+" | Online shopping"),description:String(s?.seoDescription||s?.tagline||"Quality products, simple shopping across Bangladesh."),keywords:String(s?.seoKeywords||"").split(",").map((x:string)=>x.trim()).filter(Boolean)};
-  }catch{return {title:"MART Store | Online shopping",description:"Quality products, simple shopping across Bangladesh."}}
+    const storeName=String(s?.storeName||"MART Fashion");
+    return {title:String(s?.seoTitle||storeName+" | Clothing, footwear & everyday style"),description:String(s?.seoDescription||s?.tagline||"Explore curated clothing, footwear and accessories with easy shopping across Bangladesh."),keywords:String(s?.seoKeywords||"").split(",").map((x:string)=>x.trim()).filter(Boolean)};
+  }catch{return {title:"MART Fashion | Clothing, footwear & everyday style",description:"Quality products, simple shopping across Bangladesh."}}
 }
 export default async function Home(){
   const {categories,flash,flashEndsAt,forYou,trending,arrivals,stores,banners,settings,flashImages,newImages}=await loadHome();
-  const hasFlash=flash.length>0,hasStores=stores.length>0;
-  const quickHref=(q:typeof QUICK[number])=>q.fallback&&!((q.label==="Flash Deals"&&hasFlash)||(q.label==="Official Stores"&&hasStores))?q.fallback:q.href;
+  const hasFlash=flash.length>0;
+  const quickHref=(q:typeof QUICK[number])=>q.fallback&&!(q.label==="Limited-time styles"&&hasFlash)?q.fallback:q.href;
 
   return (
     <>
       <StoreHeader categories={categories.map((c:any)=>({name:c.name,slug:c.slug}))}/>
       <main id="main-content" className="hp">
-        <h1 className="sr-only">{settings.seoTitle||settings.storeName||"Store"}: online shopping</h1>
+        <h1 className="sr-only">{settings.seoTitle||settings.storeName||"MART Fashion"}: fashion store</h1>
 
         <section className="hp-stage" aria-label="Featured">
           <div className="hp-stage-copy">
             <span className="hp-stage-kicker">{settings.heroBadge||"Curated collection"}</span>
-            <p className="hp-stage-title" role="presentation">{settings.heroTitle&&settings.heroTitle!=="Mega Flash Sale"?settings.heroTitle:"Chosen with care. Delivered fast."}</p>
-            <p className="hp-stage-text">{settings.heroDescription&&!/lowest prices/i.test(settings.heroDescription)?settings.heroDescription:"A focused range of good-quality products, safe local payment and easy returns."}</p>
+            <p className="hp-stage-title" role="presentation">{settings.heroTitle&&settings.heroTitle!=="Mega Flash Sale"?settings.heroTitle:"Find your everyday style."}</p>
+            <p className="hp-stage-text">{settings.heroDescription&&!/lowest prices/i.test(settings.heroDescription)?settings.heroDescription:"Explore clothing, footwear and accessories selected for everyday style, with easy ordering across Bangladesh."}</p>
             <div className="hp-stage-cta">
-              <Link href={hasFlash&&!settings.heroCtaHref?"#flash-sale":(typeof settings.heroCtaHref==="string"&&/^(\/|#|https:\/\/)/.test(settings.heroCtaHref)&&settings.heroCtaHref!=="#flash-sale"?settings.heroCtaHref:"/products")} className="hp-btn">{settings.heroCtaLabel&&!/flash/i.test(settings.heroCtaLabel)?settings.heroCtaLabel:"Shop the collection"} <Icon name="arrowRight" size={18}/></Link>
-              <Link href="/products?featured=true" className="hp-stage-link">Top picks</Link>
+              <Link href={hasFlash&&!settings.heroCtaHref?"#flash-sale":(typeof settings.heroCtaHref==="string"&&/^(\/|#|https:\/\/)/.test(settings.heroCtaHref)&&settings.heroCtaHref!=="#flash-sale"?settings.heroCtaHref:"/products")} className="hp-btn">{settings.heroCtaLabel&&!/flash/i.test(settings.heroCtaLabel)?settings.heroCtaLabel:"Explore the collection"} <Icon name="arrowRight" size={18}/></Link>
+              <Link href="/products?featured=true" className="hp-stage-link">Trending styles</Link>
             </div>
             <ul className="hp-stage-pay" aria-label="Payment methods"><li>bKash</li><li>Nagad</li><li>Cash on delivery</li></ul>
           </div>
@@ -154,7 +154,7 @@ export default async function Home(){
         </section>
         {categories.length>0&&<nav className="hp-chips" aria-label="Shop by category">
           {categories.slice(0,8).map((c:any)=><Link key={c.id} href={"/products?category="+c.slug} className="hp-chip">{c.name}</Link>)}
-          <Link href="/products" className="hp-chip hp-chip-all">All products <Icon name="arrowRight" size={15}/></Link>
+          <Link href="/products" className="hp-chip hp-chip-all">Shop all styles <Icon name="arrowRight" size={15}/></Link>
         </nav>}
 
         {settings.showBenefits!==false&&<section className="hp-benefits" aria-label="Shopping benefits" tabIndex={0}>
@@ -164,7 +164,7 @@ export default async function Home(){
         </section>}
 
         {settings.showPromotions!==false&&banners.length>0&&<section className="hp-promo-section" aria-label="Store promotions">
-          <div className="hp-promo-heading"><span>CURATED FOR YOU</span><h2>{settings.offersHeading||"Offers & Highlights"}</h2><p>{settings.offersDescription||"Discover the latest deals from our store."}</p></div>
+          <div className="hp-promo-heading"><span>CURATED FOR YOU</span><h2>{settings.offersHeading||"Style stories & highlights"}</h2><p>{settings.offersDescription||"Discover the latest styles and collections from MART Fashion."}</p></div>
           <div className="hp-promo-grid">
           {banners.map((b:any)=>{const href=typeof b.href==="string"&&b.href.startsWith("/")?b.href:(typeof b.href==="string"&&b.href.startsWith("https://")?b.href:"/products");const external=href.startsWith("https://");return <Link key={b.id} href={href} className="hp-promo-card" {...(external?{target:"_blank",rel:"noopener noreferrer"}:{})}>
             <div className="hp-promo-image"><img src={b.imageUrl} alt={b.title||"Store promotion"} loading="lazy" decoding="async"/><span className="hp-promo-badge">SPECIAL OFFER</span><span className="hp-promo-arrow" aria-hidden="true">↗</span></div>
@@ -186,7 +186,7 @@ export default async function Home(){
           <section className="hp-sec" id="flash-sale" aria-labelledby="flash-h">
             <div className="hp-card">
               <div className="hp-sec-h">
-                <h2 id="flash-h"><Icon name="bolt" size={24} className="hp-bolt"/> {settings.flashSaleHeading||"Flash Sale"}</h2>
+                <h2 id="flash-h"><Icon name="bolt" size={24} className="hp-bolt"/> {settings.flashSaleHeading||"Limited-time styles"}</h2>
                 <FlashCountdown endsAt={flashEndsAt}/>
                 <Link href="/products" className="hp-more">Shop all <Icon name="chevronRight" size={16}/></Link>
               </div>
@@ -198,7 +198,7 @@ export default async function Home(){
         {settings.showFeaturedStores!==false&&hasStores&&(
           <section className="hp-sec" id="stores" aria-labelledby="stores-h">
             <div className="hp-sec-h hp-plain">
-              <h2 id="stores-h">{settings.featuredStoresHeading||"Featured Stores"}</h2>
+              <h2 id="stores-h">{settings.featuredStoresHeading||"Shop by category"}</h2>
               <Link href="/products" className="hp-more">View all <Icon name="chevronRight" size={16}/></Link>
             </div>
             <div className="hp-stores">
@@ -216,7 +216,7 @@ export default async function Home(){
         {settings.showTrending!==false&&trending.length>0&&(
           <section className="hp-sec" aria-labelledby="trending-h">
             <div className="hp-sec-h hp-plain">
-              <h2 id="trending-h"><Icon name="trendingUp" size={22}/> {settings.trendingHeading||"Trending Now"}</h2>
+              <h2 id="trending-h"><Icon name="trendingUp" size={22}/> {settings.trendingHeading||"Trending styles"}</h2>
               <Link href="/products" className="hp-more">Explore popular <Icon name="chevronRight" size={16}/></Link>
             </div>
             <div className="hp-grid">{trending.map(p=><ProductCard key={p.id} p={p}/>)}</div>
@@ -226,7 +226,7 @@ export default async function Home(){
         {settings.showNewArrivals!==false&&arrivals.length>0&&(
           <section className="hp-sec" aria-labelledby="arrivals-h">
             <div className="hp-sec-h hp-plain">
-              <h2 id="arrivals-h">{settings.newArrivalsHeading||"New Arrivals"}</h2>
+              <h2 id="arrivals-h">{settings.newArrivalsHeading||"Fresh arrivals"}</h2>
               <Link href="/products" className="hp-more">See what's new <Icon name="chevronRight" size={16}/></Link>
             </div>
             <div className="hp-grid">{arrivals.map(p=><ProductCard key={p.id} p={p}/>)}</div>
@@ -234,7 +234,7 @@ export default async function Home(){
         )}
 
         {settings.showRecommendations!==false&&<section className="hp-sec" aria-labelledby="fy-h">
-          <div className="hp-sec-h hp-tab"><h2 id="fy-h">{settings.justForYouHeading||"Just For You"}</h2></div>
+          <div className="hp-sec-h hp-tab"><h2 id="fy-h">{settings.justForYouHeading||"Selected for you"}</h2></div>
           {forYou.length?(
             <>
               <div className="hp-grid">{forYou.map(p=><ProductCard key={p.id} p={p}/>)}</div>
