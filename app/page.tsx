@@ -115,7 +115,7 @@ const QUICK=[
   {icon:"bolt",label:"Limited-time styles",note:"Special prices on selected pieces",href:"#flash-sale",fallback:"/products"},
   {icon:"ticket",label:"Shop by category",note:"Find your everyday style",href:"/products"},
   {icon:"store",label:"New arrivals",note:"Fresh styles, just added",href:"/products?sort=newest"},
-  {icon:"globe",label:"Trending styles",note:"Explore popular picks",href:"/products?sort=popular"},
+  {icon:"globe",label:"Featured styles",note:"Explore our featured pieces",href:"/products?featured=true"},
   {icon:"truck",label:"Free Delivery",note:"Eligible products",href:"/products?delivery=free"},
 ];
 
