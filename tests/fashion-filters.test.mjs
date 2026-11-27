@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {getFashionFilterOptions,matchesFashionVariantFilters} from "../lib/fashion-filters.ts";
+import {getFashionFilterOptions,matchesFashionVariantFilters,getFashionVariantPrice} from "../lib/fashion-filters.ts";
 
 const products=[
   {variants:[
-    {options:{Size:"S",Color:"Black"},stock:3},
-    {options:{Size:"M",Color:"Black"},stock:0},
-    {options:{Size:"M",Colour:"White"},stock:5}
+    {options:{Size:"S",Color:"Black"},price:100,stock:3},
+    {options:{Size:"M",Color:"Black"},price:90,stock:0},
+    {options:{Size:"M",Colour:"White"},price:120,salePrice:110,stock:5}
   ]},
-  {variants:[{options:{size:"XL",colour:"Navy"},stock:2}]}
+  {variants:[{options:{size:"XL",colour:"Navy"},price:200,stock:2}]}
 ];
 
 test("collects unique in-stock size and colour values",()=>{
@@ -30,4 +30,10 @@ test("does not exclude legacy products when no variant filters are selected",()=
 
 test("does not match a selected size when product has no matching variant",()=>{
   assert.equal(matchesFashionVariantFilters({variants:[{options:{Fit:"Regular"},stock:5}]},{size:"M"}),false);
+});
+
+test("uses the selected variant price when size and colour filters are active",()=>{
+  assert.equal(getFashionVariantPrice(products[0],{size:"M",colour:"White"}),110);
+  assert.equal(getFashionVariantPrice(products[0],{size:"S",colour:"Black"}),100);
+  assert.equal(getFashionVariantPrice(products[0],{size:"M",colour:"Black"}),null);
 });
