@@ -13,6 +13,7 @@ const ICONS={
 };
 
 export default function StoreFooter(){
+  // MART-FASHION IMP-02: fallback label only; storefront settings remain authoritative.
   const [storeName,setStoreName]=useState("MART Fashion");
   const [logoUrl,setLogoUrl]=useState("");
   const [shopHeading,setShopHeading]=useState("Shop");
