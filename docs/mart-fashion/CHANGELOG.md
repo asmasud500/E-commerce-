@@ -3,8 +3,8 @@
 - **Files:** app/products/page.tsx, lib/fashion-filters.ts, tests/fashion-filters.test.mjs
 - **Reason:** Make existing size/colour variants discoverable from the product listing.
 - **Behavioral impact:** Listing derives filter choices from in-stock variants; filters require a single variant matching all selected options; card price uses the matching variant price. Legacy products remain visible when no option filters are selected.
-- **Validation:** Isolated Node 22 test run: 5 tests passed, 0 failed. Full Next.js typecheck/build and regression suite not yet run.
-- **Commits:** f9d8b56, 5d7e4f6, 6318b5d, 52bda89, 6998e4b, 7943cf9, 73e56c8, 7027977
+- **Validation:** Isolated Node 22 test run: 5 tests passed, 0 failed; helper-only strict TypeScript compile passed. Full Next.js typecheck/build and regression suite not yet run.
+- **Commits:** f9d8b56, 5d7e4f6, 6318b5d, 52bda89, 6998e4b, 7286ef5, 7943cf9, 73e56c8, 7027977
 - **Rollback:** Revert the listed commits; remove the helper/test and restore the previous listing page.
 
 ## 2026-11-28 — Cross-AI continuation footprint
