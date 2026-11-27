@@ -22,7 +22,7 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 
 ## Implementation
 - [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)
-- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (implemented; validation pending)
+- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (includes storefront config API fallback; validation pending)
 - [ ] IMP-03 Dynamic size/colour listing filters and selected-variant price — NEEDS REVIEW (5 helper tests pass; full app build pending)
 - [ ] IMP-04 Editorial fashion home and collections — TODO
 - [ ] IMP-05 Try the Look runway component — BLOCKED until complete reference source and exact assets are supplied
