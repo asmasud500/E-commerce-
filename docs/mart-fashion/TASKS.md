@@ -20,7 +20,7 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 - [ ] QA-BASE-01 Run isolated baseline security tests, typecheck and builds — IN PROGRESS; no local execution environment available through GitHub connector
 
 ## Implementation
-- [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)\n- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (implemented; validation pending)
+- [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)\n- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (implemented; validation pending)\n- [ ] IMP-03 Dynamic size/colour listing filters and selected-variant price — NEEDS REVIEW (5 helper tests pass locally; app build pending)
 - [ ] IMP-02 Editorial fashion home and collections
 - [ ] IMP-03 Try the Look runway component
 - [ ] IMP-04 Map looks to real catalog products/variants
