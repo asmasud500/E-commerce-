@@ -7,7 +7,8 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 - [x] SETUP-02 Create feature/mart-fashion from main — DONE
 - [x] DOC-01 Push seven planning documents — DONE
 - [x] DOC-02 Align authorization and phase gates — DONE
-- [x] DOC-03 Add persistent handoff/footprint files — DONE\n- [x] DOC-04 Add AI_HANDOFF.md and CODEMAP.md — DONE
+- [x] DOC-03 Add persistent handoff/footprint files — DONE
+- [x] DOC-04 Add AI_HANDOFF.md and CODEMAP.md — DONE
 
 ## Repository audit
 - [x] AUDIT-01 Map storefront routes/shared components — DONE
@@ -20,12 +21,14 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 - [ ] QA-BASE-01 Run isolated baseline security tests, typecheck and builds — IN PROGRESS; no local execution environment available through GitHub connector
 
 ## Implementation
-- [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)\n- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (implemented; validation pending)\n- [ ] IMP-03 Dynamic size/colour listing filters and selected-variant price — NEEDS REVIEW (5 helper tests pass locally; app build pending)
-- [ ] IMP-02 Editorial fashion home and collections
-- [ ] IMP-03 Try the Look runway component
-- [ ] IMP-04 Map looks to real catalog products/variants
-- [ ] IMP-05 Responsive/accessibility refinement
-- [ ] IMP-06 Checkout/admin regression verification
+- [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)
+- [ ] IMP-02 MART Fashion editorial brand defaults — NEEDS REVIEW (implemented; validation pending)
+- [ ] IMP-03 Dynamic size/colour listing filters and selected-variant price — NEEDS REVIEW (5 helper tests pass; full app build pending)
+- [ ] IMP-04 Editorial fashion home and collections — TODO
+- [ ] IMP-05 Try the Look runway component — BLOCKED until complete reference source and exact assets are supplied
+- [ ] IMP-06 Map looks to real catalog products/variants — BLOCKED until native catalog JSON, exact item mapping, prices and shop links are supplied
+- [ ] IMP-07 Responsive/accessibility refinement — TODO
+- [ ] IMP-08 Checkout/admin regression verification — TODO
 
 ## Release gates
 - [ ] QA-01 Required tests pass
