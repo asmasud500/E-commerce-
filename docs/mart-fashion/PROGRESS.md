@@ -34,7 +34,7 @@
 | AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings documented |
 | IMP-01 | Fashion-first homepage content defaults | NEEDS REVIEW | app/page.tsx; commits 28308ab, 32ff6a4, cbb90e1; tests pending |
 | IMP-02 | MART Fashion editorial brand defaults | NEEDS REVIEW | lib/store/branding.ts, StoreHeader.tsx, StoreFooter.tsx, product metadata; commits 124d879, cf03d9d, 55717ff, 6482ac6, 71b7172, eec3fe9, 7fb272d; tests pending |
-| IMP-03 | Dynamic size/colour listing filters and matching variant price | NEEDS REVIEW | app/products/page.tsx, lib/fashion-filters.ts, tests/fashion-filters.test.mjs; 5/5 isolated Node tests passed; full app build pending |
+| IMP-03 | Dynamic size/colour listing filters and matching variant price | NEEDS REVIEW | app/products/page.tsx, lib/fashion-filters.ts, tests/fashion-filters.test.mjs; commits f9d8b56, 5d7e4f6, 6318b5d, 52bda89, 6998e4b, 7943cf9, 73e56c8, 7027977; 5/5 isolated Node tests and helper strict typecheck passed; full app build pending |
 
 ## Verified technical facts
 - Next.js 15 / React 19 / TypeScript 5.9; Firestore is runtime database; Prisma schema is migration-only metadata.
