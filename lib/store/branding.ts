@@ -1,6 +1,7 @@
 import {db} from "@/lib/firestore";
 
 export type Branding={storeName:string;tagline:string;brandColor:string;accentColor:string;fontFamily:"Inter"|"Arial"|"Georgia"|"system";headingFont:"Inter"|"Arial"|"Georgia"|"system";layoutPreset:"marketplace"|"modern"|"editorial"|"compact";contentWidth:"wide"|"standard"|"full";buttonStyle:"rounded"|"pill"|"square";cornerStyle:"soft"|"medium"|"sharp";address:string;whatsapp:string;facebookUrl:string;supportEmail:string;supportPhone:string};
+// MART-FASHION IMP-02: editorial clothing-store defaults; saved admin settings continue to override these values.
 export const BRAND_DEFAULTS:Branding={storeName:"MART Fashion",tagline:"Contemporary clothing, footwear and everyday style.",brandColor:"#131921",accentColor:"#ff6801",fontFamily:"Inter",headingFont:"Inter",layoutPreset:"editorial",contentWidth:"wide",buttonStyle:"square",cornerStyle:"sharp",address:"",whatsapp:"",facebookUrl:"",supportEmail:"",supportPhone:""};
 const HEX=/^#[0-9a-fA-F]{6}$/;
 export const safeHex=(v:unknown,fallback:string)=>typeof v==="string"&&HEX.test(v.trim())?v.trim().toLowerCase():fallback;
