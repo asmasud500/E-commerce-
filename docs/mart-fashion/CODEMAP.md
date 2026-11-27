@@ -10,7 +10,7 @@ Use this file to locate project changes without searching the entire codebase.
 | IMP-02 | `lib/store/branding.ts` | Default brand name/tagline, editorial layout preset, square buttons, sharp corners; saved settings still override | Search `MART-FASHION IMP-02` |
 | IMP-02 | `components/StoreHeader.tsx` | Header fallback brand name | Search `MART-FASHION IMP-02` |
 | IMP-02 | `components/StoreFooter.tsx` | Footer fallback brand name | Search `MART-FASHION IMP-02` |
-| IMP-02 | `app/products/[slug]/page.tsx` | Product metadata fallback brand name | Search `MART Fashion` in metadata |
+| IMP-02 | `app/products/[slug]/page.tsx` | Product metadata fallback brand name | Search `MART Fashion` in metadata |\n| IMP-03 | `lib/fashion-filters.ts` | Derives in-stock size/colour values, matches variants and computes matching variant price | Search `MART-FASHION IMP-03` |\n| IMP-03 | `app/products/page.tsx` | Size/colour filters, active chips, matching variant price and fashion listing copy | Search `MART-FASHION IMP-03` |\n| IMP-03 | `tests/fashion-filters.test.mjs` | Unit tests for option discovery, matching, legacy behavior and pricing | Run `node --experimental-strip-types --test tests/fashion-filters.test.mjs` |
 
 ## Existing code to reuse (do not duplicate)
 - `lib/product-variants.ts`: normalize, generate and resolve variant combinations.
