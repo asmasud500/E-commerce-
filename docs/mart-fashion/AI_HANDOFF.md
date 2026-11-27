@@ -20,11 +20,11 @@
 - Existing product variants are JSON-backed and supported by helpers/admin UI.
 - Existing checkout quote and order stock reservation flow validates and updates selected variant stock; do not replace this with a second inventory system.
 - IMP-01: homepage fallback content updated for fashion positioning. Status NEEDS REVIEW; tests not yet run.
-- IMP-02: MART Fashion fallback brand name/tagline and editorial/square/sharp defaults updated. Status NEEDS REVIEW; tests not yet run.
+- IMP-02: MART Fashion fallback brand name/tagline and editorial/square/sharp defaults updated. Status NEEDS REVIEW; full app validation pending.\n- IMP-03: in-stock size/colour filters added to listing; product card price uses matching variants. Isolated Node tests 5/5 pass; full app validation pending.
 - CI workflow push filter was extended to include this feature branch. No CI result has been verified yet.
 
 ## Next exact tasks
-1. Run the existing security tests, TypeScript check, Next build and Cloudflare build in an isolated environment with no production credentials/data. If unavailable, report the blocker; do not claim success.
+1. Run the full existing security suite, TypeScript check, Next build and Cloudflare build in an isolated environment with no production credentials/data. Only IMP-03 helper tests (5/5) and helper-only strict TypeScript compile have passed so far.
 2. Finish the gap analysis and prioritize work.
 3. Obtain the complete Runway source brief, native catalog JSON, exact product-to-look mapping, prices, variants, shop URLs and missing JavaScript sections. The prior brief was truncated after part of section 5.3 and user explicitly required exact source values; do not invent any.
 4. Once complete source data is available, implement the isolated Try the Look component and connect it to existing product/variant IDs and checkout quote validation.
