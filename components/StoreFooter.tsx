@@ -13,7 +13,7 @@ const ICONS={
 };
 
 export default function StoreFooter(){
-  const [storeName,setStoreName]=useState("MART Store");
+  const [storeName,setStoreName]=useState("MART Fashion");
   const [logoUrl,setLogoUrl]=useState("");
   const [shopHeading,setShopHeading]=useState("Shop");
   const [accountHeading,setAccountHeading]=useState("Your account");
