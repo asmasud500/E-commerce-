@@ -6,7 +6,7 @@ import {Icon} from "@/components/Icons";
 import {ProductCard,type HomeProduct} from "@/components/home/ProductCard";
 import {isFreeDelivery} from "@/lib/shipping";
 import SmartSearchSuggestions from "@/components/SmartSearchSuggestions";
-import {getFashionFilterOptions,matchesFashionVariantFilters} from "@/lib/fashion-filters";
+import {getFashionFilterOptions,matchesFashionVariantFilters,getFashionVariantPrice} from "@/lib/fashion-filters";
 
 export const dynamic="force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
   const featured=sp.featured==="true";
   const freeOnly=sp.delivery==="free";
   const sizeFilter=sp.size?.trim()||"";
-  const colourFilter=(sp.colour||sp.color)?.trim()||"";
+  const colourFilter=sp.colour?.trim()||sp.color?.trim()||"";
   const sort=["price_asc","price_desc","name_asc","name_desc","newest"].includes(sp.sort||"")?String(sp.sort):"";
 
   // Firestore compatibility layer performs relations in application code.
@@ -65,7 +65,8 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
     const regular=Number(p.price);
     const sale=num(p.salePrice),compare=num(p.compareAtPrice);
     const variantPrices=Array.isArray(p.variants)?p.variants.filter((v:any)=>Number(v.stock)>0).map((v:any)=>Number(v.salePrice!=null&&Number(v.salePrice)<Number(v.price)?v.salePrice:v.price)).filter((n:number)=>Number.isFinite(n)&&n>=0):[];
-    const price=variantPrices.length?Math.min(...variantPrices):(sale!=null&&sale>0&&sale<regular?sale:regular);
+    const matchingVariantPrice=getFashionVariantPrice(p,{size:sizeFilter,colour:colourFilter});
+    const price=matchingVariantPrice??(variantPrices.length?Math.min(...variantPrices):(sale!=null&&sale>0&&sale<regular?sale:regular));
     const original=price<regular?regular:(compare&&compare>price?compare:null);
     const discount=original?Math.round((1-price/original)*100):0;
     const r=rating.get(p.id);
@@ -101,7 +102,7 @@ export default async function ProductsPage({searchParams}:{searchParams:Promise<
         <aside className="pg-card pc-side" aria-label="Filters">
           <h2>Categories</h2>
           <div className="pc-side-list">
-            <Link href={href({category:""})} className={!category?"on":""}>All products</Link>
+            <Link href={href({category:""})} className={!category?"on":""}>All styles</Link>
             {categories.map((c:any)=><Link key={c.id} href={href({category:c.slug})} className={category===c.slug?"on":""}>{c.name}</Link>)}
           </div>
           <div className="pc-side-foot">
