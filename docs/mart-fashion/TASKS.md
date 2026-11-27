@@ -17,10 +17,10 @@ Statuses: TODO · IN PROGRESS · BLOCKED · DONE · NEEDS REVIEW
 - [x] AUDIT-05 Inspect admin product variant editing — DONE
 - [x] AUDIT-06 Review CI definition — DONE; workflow not executed
 - [ ] AUDIT-07 Final gap analysis and prioritized backlog — IN PROGRESS
-- [ ] QA-BASE-01 Run isolated baseline security tests, typecheck and builds — TODO
+- [ ] QA-BASE-01 Run isolated baseline security tests, typecheck and builds — IN PROGRESS; no local execution environment available through GitHub connector
 
 ## Implementation
-- [ ] IMP-01 Fashion design tokens and scoped storefront shell
+- [ ] IMP-01 Fashion-first homepage content defaults — NEEDS REVIEW (implemented; validation pending)
 - [ ] IMP-02 Editorial fashion home and collections
 - [ ] IMP-03 Try the Look runway component
 - [ ] IMP-04 Map looks to real catalog products/variants
