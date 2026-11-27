@@ -13,7 +13,7 @@ const products=[
 
 test("collects unique in-stock size and colour values",()=>{
   assert.deepEqual(getFashionFilterOptions(products),{
-    sizes:["S","XL"],
+    sizes:["M","S","XL"],
     colours:["Black","Navy","White"]
   });
 });
