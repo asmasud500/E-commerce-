@@ -67,3 +67,13 @@ Existing admin routes include products, inventory, orders, returns, customers, c
 
 ## Evidence inspected
 package.json, README.md, wrangler.jsonc, next.config.ts, prisma/schema.prisma, lib/firestore.ts, lib/product-variants.ts, lib/products/pricing.ts, lib/checkout.ts, app/page.tsx, app/products/page.tsx, app/products/[slug]/page.tsx, app/products/[slug]/ProductActions.tsx, app/api/products/route.ts, app/api/checkout/quote/route.ts, app/api/orders/route.ts, app/admin/products/[id]/page.tsx, .github/workflows/ci.yml, tests/product-variants.test.mjs, app/globals.css.
+
+
+## 10. Checkout and variant reservation — verified
+- app/api/checkout/quote/route.ts validates request shape and calls buildQuote.
+- lib/checkout.ts resolves selected option combinations through resolveProductVariant, applies variant-specific price and checks variant-specific stock before returning a quote.
+- app/api/orders/route.ts uses the same buildQuote path, rejects duplicate product+option selections and sends variantId/options in each order line.
+- lib/firestore.ts createOrderWithStockReservation performs a native Firestore read-write transaction. It reads product documents, validates parent stock, validates selected option combinations, decrements each selected variant stock and parent product aggregate stock, then writes order, order items and held stock reservations atomically.
+- Reservations retain variantOptions. Expired pending-order release and pending-payment rejection restore the matching variant stock and parent aggregate stock in their native transaction.
+- Finding: current variant inventory lifecycle is designed to preserve size/colour stock across checkout and expiry/rejection. Keep this flow unchanged unless tests reveal a defect; add runway tests around it rather than introducing a second inventory system.
+- Evidence: app/api/checkout/quote/route.ts, lib/checkout.ts, app/api/orders/route.ts and lib/firestore.ts (createOrderWithStockReservation, releaseOrderStockAtomically, rejectPendingOrderAtomically).
