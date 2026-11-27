@@ -1,54 +1,53 @@
 # MART Fashion — Progress Ledger
 
-**Branch:** feature/mart-fashion  
-**Base:** main  
-**Last updated:** 2026-11-27
+**Branch:** feature/mart-fashion | **Base:** main | **Updated:** 2026-11-27
 
 ## Current checkpoint
-- [x] Confirm repository and write permission.
-- [x] Create feature branch from main.
-- [x] Push seven planning documents.
-- [x] Add handoff, task, decision and changelog files.
-- [x] Complete initial read-only repository audit.
-- [ ] Finish variant-level stock reservation audit and baseline CI/test review.
-- [ ] Publish final gap analysis/backlog.
-- [ ] Start first application implementation task.
+- [x] Repository access confirmed; isolated feature branch created.
+- [x] Seven planning documents pushed.
+- [x] Progress, task, changelog, decision and repository-audit files added.
+- [x] Initial repository and checkout/variant audit completed.
+- [ ] Run baseline CI/test checks in a safe isolated workspace.
+- [ ] Publish final prioritized gap analysis/backlog.
+- [ ] Start first storefront implementation task after the remaining runway source data is recovered.
 
 ## Current phase
-**Phase 1 — Repository audit (in progress).** No application source files changed yet.
+**Phase 1 — Repository audit and implementation readiness.** Planning and audit work is active. Application source code has not yet been changed.
 
 ## Completed work
 | ID | Work | Status | Evidence |
 |---|---|---|---|
-| SETUP-01 | Confirm repo access | DONE | asmasud500/E-commerce- push permission |
-| SETUP-02 | Create branch | DONE | feature/mart-fashion |
-| DOC-01 | Add seven planning documents | DONE | docs/mart-fashion/01_PRD.md through 07_TESTING_QA.md |
-| DOC-02 | Align implementation authorization | DONE | 06_IMPLEMENTATION_PLAN.md |
-| DOC-03 | Add handoff tracking | DONE | PROGRESS.md, TASKS.md, CHANGELOG.md, DECISIONS.md |
+| SETUP-01 | Confirm repo/write access | DONE | asmasud500/E-commerce- |
+| SETUP-02 | Create feature branch | DONE | feature/mart-fashion |
+| DOC-01 | Push seven planning documents | DONE | 01_PRD.md through 07_TESTING_QA.md |
+| DOC-02 | Align authorization in implementation plan | DONE | 06_IMPLEMENTATION_PLAN.md |
+| DOC-03 | Add handoff footprints | DONE | PROGRESS, TASKS, CHANGELOG, DECISIONS |
 | AUDIT-01 | Map storefront routes/components | DONE | REPOSITORY_AUDIT.md |
-| AUDIT-02 | Inspect variant model/helpers | DONE | Prisma source metadata, lib/product-variants.ts, ProductActions |
-| AUDIT-03 | Inspect product API/pricing/quote | DONE | app/api/products/route.ts, lib/products/pricing.ts, lib/checkout.ts |
-| AUDIT-04 | Inspect checkout/order flow | IN PROGRESS | buildQuote and order payload inspected; stock reservation internals remain |
-| AUDIT-05 | Inspect product admin variant editing | DONE | app/admin/products/[id]/page.tsx |
-| AUDIT-06 | Review CI definition | DONE | .github/workflows/ci.yml; test/build not executed |
-| AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings in REPOSITORY_AUDIT.md |
+| AUDIT-02 | Inspect variants model/helpers/admin | DONE | lib/product-variants.ts; ProductActions; admin product editor |
+| AUDIT-03 | Inspect catalog API/pricing/quote | DONE | app/api/products/route.ts; lib/checkout.ts |
+| AUDIT-04 | Inspect order reservation/release lifecycle | DONE | lib/firestore.ts native transaction functions |
+| AUDIT-05 | Inspect admin product variant editor | DONE | app/admin/products/[id]/page.tsx |
+| AUDIT-06 | Review CI workflow | DONE | .github/workflows/ci.yml; execution pending |
+| AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings documented |
 
 ## Verified technical facts
-- Next.js 15 / React 19 / TypeScript 5.9.
-- Firestore is runtime database; Prisma schema is for optional migration tooling.
-- Product variants already exist as JSON options/variants and have helper/UI support.
-- Checkout quote resolves selected variants and checks selected variant stock before creating order lines.
-- Order creation stores variantId and options on each order item.
-- Existing CI runs security tests, tsc, Next build and Cloudflare build on main pushes and PRs targeting main.
+- Next.js 15 / React 19 / TypeScript 5.9; Firestore is runtime database; Prisma schema is migration-only metadata.
+- Existing product options/variants JSON, variant helpers and admin editing already support size/colour-style combinations, per-variant SKU/price/stock and duplicate checks.
+- buildQuote resolves selected variants and checks variant-specific stock.
+- Order creation uses a native Firestore read-write transaction, decrements parent product stock and selected variant stock, and creates order items/reservations with variant options.
+- Expired/rejected pending order paths restore variant stock from reservation variantOptions.
+- CI defines security tests, TypeScript, Next build and Cloudflare build; no baseline run has been performed.
 
-## Current blockers/risks
-1. Confirm native stock reservation decrements and restores the selected variant rather than only parent product stock.
-2. Baseline CI/test results have not been run or verified.
-3. Complete runway source brief, native catalog JSON, item mapping, prices and shop links are missing.
-4. Final brand/audience decisions remain open.
+## Risks and blockers
+1. CI/test baseline is not yet executed; no test is claimed as passing.
+2. Full runway reference source, native catalog JSON, exact item mappings/prices/links and remaining script sections are still missing.
+3. Public brand name/audience confirmation remains open.
+4. Existing checkout is a revenue-critical flow; runway integration must reuse its validated quote/order contracts and preserve regression coverage.
 
-## Next exact action
-Inspect createOrderWithStockReservation and related release/cancel stock paths in lib/firestore.ts, then record the variant-stock findings. Next review checkout regression tests and create final prioritized backlog.
+## Next exact actions
+1. Review the current test suite and Firestore indexes, then run tests/build in an isolated environment without production credentials.
+2. Publish final prioritized implementation backlog.
+3. Obtain the complete runway source/catalog data; then implement the first isolated runway component and record its task footprint.
 
 ## Handoff protocol
-Read this file first, then TASKS.md, DECISIONS.md, CHANGELOG.md, REPOSITORY_AUDIT.md and the seven numbered planning docs. Check the latest commit on feature/mart-fashion before editing. Every completed task must record changed paths, reason, tests/evidence, commit SHA and rollback note. Never claim a test passed unless executed. Do not merge or deploy without explicit owner approval.
+Read this file first, then TASKS.md, DECISIONS.md, CHANGELOG.md, REPOSITORY_AUDIT.md and 01–07 planning docs. Check the latest commit on feature/mart-fashion before editing. For every completed task record paths, reason, tests/evidence, commit SHA and rollback. Do not claim tests pass unless run. Do not merge or deploy without explicit owner approval.
