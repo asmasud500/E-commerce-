@@ -77,4 +77,19 @@ package.json, README.md, wrangler.jsonc, next.config.ts, prisma/schema.prisma, l
 - Reservations retain variantOptions. Expired pending-order release and pending-payment rejection restore the matching variant stock and parent aggregate stock in their native transaction.
 - Finding: current variant inventory lifecycle is designed to preserve size/colour stock across checkout and expiry/rejection. Keep this flow unchanged unless tests reveal a defect; add runway tests around it rather than introducing a second inventory system.
 - Evidence: app/api/checkout/quote/route.ts, lib/checkout.ts, app/api/orders/route.ts and lib/firestore.ts (createOrderWithStockReservation, releaseOrderStockAtomically, rejectPendingOrderAtomically).
-\n\n## 11. Implementation checkpoint (2026-11-28)\n- IMP-01 changed only homepage fallback content in app/page.tsx: title/description defaults, hero text/CTA, category/trending/new-arrival labels and quick links. Existing settings still override defaults.\n- The quick link for featured styles uses the supported `featured=true` filter; `sort=popular` was not supported and was not shipped.\n- .github/workflows/ci.yml now includes `feature/mart-fashion` in the push branch filter so subsequent branch commits should run the existing validation job. No deployment step was added.\n- GitHub commit status for the latest homepage commit returned no checks; test/build execution remains unverified.\n- IMP-01 is therefore NEEDS REVIEW, not DONE.\n\n- IMP-02 sets the default branding in lib/store/branding.ts to MART Fashion with an editorial layout preset, square buttons and sharp corners. Existing saved store settings remain authoritative; navy/orange defaults are preserved. Header/footer and product metadata fallback labels updated. Validation pending.\n\n## 12. IMP-03 catalog filtering\n- Added a generic size/colour filter helper that discovers only in-stock values from existing variant options; it recognizes both Color and Colour key spelling.\n- Listing filters require one available variant to satisfy all selected options. Product card price is derived from the matching variant set, avoiding display of an unrelated size/colour price.\n- Legacy products remain visible when no fashion option filter is selected.\n- Isolated Node 22 tests: 5 passed, 0 failed. Full project typecheck/build and existing regression suite remain pending.\n
+
+
+## 11. Implementation checkpoint (2026-11-28)
+- IMP-01 changed only homepage fallback content in app/page.tsx: title/description defaults, hero text/CTA, category/trending/new-arrival labels and quick links. Existing settings still override defaults.
+- The quick link for featured styles uses the supported `featured=true` filter; `sort=popular` was not supported and was not shipped.
+- .github/workflows/ci.yml now includes `feature/mart-fashion` in the push branch filter so subsequent branch commits should run the existing validation job. No deployment step was added.
+- GitHub commit status for the latest homepage commit returned no checks; test/build execution remains unverified.
+- IMP-01 is therefore NEEDS REVIEW, not DONE.
+
+- IMP-02 sets the default branding in lib/store/branding.ts to MART Fashion with an editorial layout preset, square buttons and sharp corners. Existing saved store settings remain authoritative; navy/orange defaults are preserved. Header/footer and product metadata fallback labels updated. Validation pending.
+
+## 12. IMP-03 catalog filtering
+- Added a generic size/colour filter helper that discovers only in-stock values from existing variant options; it recognizes both Color and Colour key spelling.
+- Listing filters require one available variant to satisfy all selected options. Product card price is derived from the matching variant set, avoiding display of an unrelated size/colour price.
+- Legacy products remain visible when no fashion option filter is selected.
+- Isolated Node 22 tests: 5 passed, 0 failed. Full project typecheck/build and existing regression suite remain pending.
