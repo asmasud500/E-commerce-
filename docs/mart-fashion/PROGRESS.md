@@ -9,7 +9,7 @@
 - [x] Initial repository and checkout/variant audit completed.
 - [ ] Run baseline CI/test checks in a safe isolated workspace; CI push trigger now includes feature/mart-fashion, but no run result has been retrieved.
 - [ ] Publish final prioritized gap analysis/backlog.
-- [x] Start IMP-01: fashion-first homepage fallback content and quick links; validation pending.
+- [x] Start IMP-01: fashion-first homepage fallback content and quick links; validation pending.\n- [x] Start IMP-02: MART Fashion name/tagline and editorial/square/sharp visual defaults; validation pending.
 
 ## Current phase
 **Phase 1 — Repository audit and implementation readiness.** Planning and audit work is active. Application source code has not yet been changed.
@@ -28,7 +28,7 @@
 | AUDIT-04 | Inspect order reservation/release lifecycle | DONE | lib/firestore.ts native transaction functions |
 | AUDIT-05 | Inspect admin product variant editor | DONE | app/admin/products/[id]/page.tsx |
 | AUDIT-06 | Review CI workflow | DONE | .github/workflows/ci.yml; execution pending |
-| AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings documented |\n| IMP-01 | Fashion-first homepage content defaults | NEEDS REVIEW | app/page.tsx; commits 28308ab, 32ff6a4, cbb90e1; tests pending |
+| AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings documented |\n| IMP-01 | Fashion-first homepage content defaults | NEEDS REVIEW | app/page.tsx; commits 28308ab, 32ff6a4, cbb90e1; tests pending |\n| IMP-02 | MART Fashion editorial brand defaults | NEEDS REVIEW | lib/store/branding.ts, StoreHeader.tsx, StoreFooter.tsx, product metadata; commits 124d879, cf03d9d, 55717ff, 6482ac6, 71b7172, eec3fe9, 7fb272d; tests pending |
 
 ## Verified technical facts
 - Next.js 15 / React 19 / TypeScript 5.9; Firestore is runtime database; Prisma schema is migration-only metadata.
@@ -38,7 +38,7 @@
 - Expired/rejected pending order paths restore variant stock from reservation variantOptions.
 - CI defines security tests, TypeScript, Next build and Cloudflare build; no baseline run has been performed.
 
-## First implementation checkpoint\n- Updated homepage fallback copy, metadata defaults, hero CTA, quick links and section labels for MART Fashion while preserving admin-configured text and live catalog data.\n- Replaced the unsupported `sort=popular` quick-link idea with the repository-supported `featured=true` filter.\n- Added a task marker comment in `app/page.tsx`.\n- No product data, prices, checkout logic, payment settings, production data or deployment settings changed.\n- Validation is pending; do not treat IMP-01 as complete until CI/typecheck/build evidence is available.\n\n## Risks and blockers
+## First implementation checkpoint\n- Updated homepage fallback copy, metadata defaults, hero CTA, quick links and section labels for MART Fashion while preserving admin-configured text and live catalog data.\n- Updated brand fallback name/tagline and default editorial layout, square buttons and sharp corners. Existing saved admin settings continue to override these defaults; navy/orange brand colours remain unchanged.\n- Replaced the unsupported `sort=popular` quick-link idea with the repository-supported `featured=true` filter.\n- Added a task marker comment in `app/page.tsx`.\n- No product data, prices, checkout logic, payment settings, production data or deployment settings changed.\n- Validation is pending; do not treat IMP-01 as complete until CI/typecheck/build evidence is available.\n\n## Risks and blockers
 1. CI/test baseline is not yet executed; no test is claimed as passing. GitHub connector did not expose a workflow-dispatch action; commit status currently has no checks.
 2. Full runway reference source, native catalog JSON, exact item mappings/prices/links and remaining script sections are still missing.
 3. Public brand name/audience confirmation remains open.
