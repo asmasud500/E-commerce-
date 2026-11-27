@@ -34,7 +34,7 @@
 | AUDIT-07 | Final gap analysis/backlog | IN PROGRESS | Initial findings documented |
 | IMP-01 | Fashion-first homepage content defaults | NEEDS REVIEW | app/page.tsx; commits 28308ab, 32ff6a4, cbb90e1; tests pending |
 | IMP-02 | MART Fashion editorial brand defaults | NEEDS REVIEW | lib/store/branding.ts, StoreHeader.tsx, StoreFooter.tsx, product metadata; commits 124d879, cf03d9d, 55717ff, 6482ac6, 71b7172, eec3fe9, 7fb272d; tests pending |
-| IMP-03 | Dynamic size/colour listing filters and matching variant price | NEEDS REVIEW | app/products/page.tsx, lib/fashion-filters.ts, tests/fashion-filters.test.mjs; commits f9d8b56, 5d7e4f6, 6318b5d, 52bda89, 6998e4b, 7943cf9, 73e56c8, 7027977; 5/5 isolated Node tests and helper strict typecheck passed; full app build pending |
+| IMP-03 | Dynamic size/colour listing filters and matching variant price | NEEDS REVIEW | app/products/page.tsx, lib/fashion-filters.ts, tests/fashion-filters.test.mjs; commits f9d8b56, 5d7e4f6, 6318b5d, 52bda89, 6998e4b, 7286ef5, 7943cf9, 73e56c8, 7027977; 5/5 isolated Node tests and helper strict typecheck passed; full app build pending |
 
 ## Verified technical facts
 - Next.js 15 / React 19 / TypeScript 5.9; Firestore is runtime database; Prisma schema is migration-only metadata.
@@ -55,7 +55,7 @@
 - IMP-03 adds generic Size/Color/Colour option detection from in-stock variants, filters products only when one real variant matches all selected options, and calculates card price from matching variants.
 
 ## Risks and blockers
-1. Full repository CI/security suite, typecheck and builds are not yet executed. Only the isolated fashion-filter unit test file was run locally (5/5 passed), and the helper passed a strict TypeScript-only compile. GitHub connector did not expose a workflow-dispatch action; commit status currently has no checks.
+1. Full repository CI/security suite, typecheck and builds are not yet executed. Isolated Node 22 test command `node --experimental-strip-types --test tests/fashion-filters.test.mjs`: 5/5 passed. Helper-only strict compile `tsc --noEmit --strict --target ES2020 --module ESNext --moduleResolution bundler lib/fashion-filters.ts`: passed. Full app typecheck/build not run. GitHub connector did not expose a workflow-dispatch action; commit status currently has no checks.
 2. Full runway reference source, native catalog JSON, exact item mappings/prices/links and remaining script sections are still missing.
 3. Public brand name/audience confirmation remains open.
 4. Existing checkout is a revenue-critical flow; runway integration must reuse its validated quote/order contracts and preserve regression coverage.
