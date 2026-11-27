@@ -4,7 +4,7 @@
 
 ## Current checkpoint
 - [x] Repository access confirmed; isolated feature branch created.
-- [x] Seven planning documents pushed.
+- [x] Seven planning documents pushed.\n- [x] AI_HANDOFF.md and CODEMAP.md added for cross-AI continuation.
 - [x] Progress, task, changelog, decision and repository-audit files added.
 - [x] Initial repository and checkout/variant audit completed.
 - [ ] Run baseline CI/test checks in a safe isolated workspace; CI push trigger now includes feature/mart-fashion, but no run result has been retrieved.
@@ -50,4 +50,4 @@
 3. Obtain the complete runway source/catalog data; then implement the first isolated runway component and record its task footprint.
 
 ## Handoff protocol
-Read this file first, then TASKS.md, DECISIONS.md, CHANGELOG.md, REPOSITORY_AUDIT.md and 01–07 planning docs. Check the latest commit on feature/mart-fashion before editing. For every completed task record paths, reason, tests/evidence, commit SHA and rollback. Do not claim tests pass unless run. Do not merge or deploy without explicit owner approval.
+Read AI_HANDOFF.md first, then this file, CODEMAP.md, TASKS.md, DECISIONS.md, CHANGELOG.md, REPOSITORY_AUDIT.md and 01–07 planning docs. Check the latest commit on feature/mart-fashion before editing. For every completed task record paths, reason, tests/evidence, commit SHA and rollback. Do not claim tests pass unless run. Do not merge or deploy without explicit owner approval.
