@@ -18,11 +18,11 @@
 
 ## 2026-11-28 — IMP-02: MART Fashion brand defaults
 - **Task ID:** IMP-02
-- **Files:** lib/store/branding.ts, components/StoreHeader.tsx, components/StoreFooter.tsx, app/products/[slug]/page.tsx
+- **Files:** lib/store/branding.ts, components/StoreHeader.tsx, components/StoreFooter.tsx, app/api/storefront/config/route.ts, app/products/[slug]/page.tsx
 - **Reason:** Establish MART Fashion as the fallback storefront identity while preserving saved store settings.
 - **Behavioral impact:** Default store name/tagline changed to MART Fashion; default layout preset is editorial with square buttons and sharp corners; navy #131921 and orange #ff6801 are retained. Header/footer and product metadata fallbacks use MART Fashion.
 - **Validation:** Not yet run; no test/build success is claimed.
-- **Commits:** 124d879, cf03d9d, 55717ff, 6482ac6, 71b7172, eec3fe9, 7fb272d
+- **Commits:** 124d879, cf03d9d, 55717ff, 6482ac6, 71b7172, eec3fe9, 7fb272d, 95077ca
 - **Rollback:** Revert these commits or restore the previous branding defaults and fallback labels.
 
 ## 2026-11-28 — IMP-01: Fashion-first homepage defaults
