@@ -2,7 +2,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: ["main", "feature/mart-fashion"]
   pull_request:
     branches: ["main"]
 jobs:
