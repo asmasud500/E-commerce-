@@ -126,7 +126,8 @@ export async function generateMetadata():Promise<Metadata>{
     return {title:String(s?.seoTitle||storeName+" | Clothing, footwear & everyday style"),description:String(s?.seoDescription||s?.tagline||"Explore curated clothing, footwear and accessories with easy shopping across Bangladesh."),keywords:String(s?.seoKeywords||"").split(",").map((x:string)=>x.trim()).filter(Boolean)};
   }catch{return {title:"MART Fashion | Clothing, footwear & everyday style",description:"Explore curated clothing, footwear and accessories with easy shopping across Bangladesh."}}
 }
-// MART-FASHION IMP-01: fashion-first fallback content; all catalog data remains live and admin-controlled.\nexport default async function Home(){
+// MART-FASHION IMP-01: fashion-first fallback content; all catalog data remains live and admin-controlled.
+export default async function Home(){
   const {categories,flash,flashEndsAt,forYou,trending,arrivals,stores,banners,settings,flashImages,newImages}=await loadHome();
   const hasFlash=flash.length>0;
   const quickHref=(q:typeof QUICK[number])=>q.fallback&&!(q.label==="Limited-time styles"&&hasFlash)?q.fallback:q.href;
