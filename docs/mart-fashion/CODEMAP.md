@@ -9,7 +9,7 @@ Use this file to locate project changes without searching the entire codebase.
 | IMP-01 | `app/page.tsx` | Fashion-first homepage fallback copy, metadata, quick links and section labels; live product/catalog loading is unchanged | Search `MART-FASHION IMP-01` |
 | IMP-02 | `lib/store/branding.ts` | Default brand name/tagline, editorial layout preset, square buttons, sharp corners; saved settings still override | Search `MART-FASHION IMP-02` |
 | IMP-02 | `components/StoreHeader.tsx` | Header fallback brand name | Search `MART-FASHION IMP-02` |
-| IMP-02 | `components/StoreFooter.tsx` | Footer fallback brand name | Search `MART-FASHION IMP-02` |
+| IMP-02 | `components/StoreFooter.tsx` | Footer fallback brand name | Search `MART-FASHION IMP-02` |\n| IMP-02 | `app/api/storefront/config/route.ts` | API fallback store name used by header/footer | Search `MART-FASHION IMP-02` |
 | IMP-02 | `app/products/[slug]/page.tsx` | Product metadata fallback brand name | Search `MART Fashion` in metadata |
 | IMP-03 | `lib/fashion-filters.ts` | Derives in-stock size/colour values, matches variants and computes matching variant price | Search `MART-FASHION IMP-03` |
 | IMP-03 | `app/products/page.tsx` | Size/colour filters, active chips, matching variant price and fashion listing copy | Search `MART-FASHION IMP-03` |
