@@ -21,10 +21,10 @@ export default async function ProductDetails({params}:{params:Promise<{slug:stri
   }catch(error){console.error("Product reviews error:",error instanceof Error?error.message:String(error))}
   try{
     if(p.categoryId){
-      const [others,imgs]=await Promise.all([
-        db.product.findMany({where:{published:true,categoryId:p.categoryId},orderBy:{createdAt:"desc"}}),
-        db.productImage.findMany({orderBy:{sortOrder:"asc"}})
-      ]);
+      const others=await db.product.findMany({where:{published:true,categoryId:p.categoryId},orderBy:{createdAt:"desc"},take:30});
+      const relatedIds=(others as any[]).filter(o=>o.id!==p.id).slice(0,30).map(o=>String(o.id));
+      // Only load photos for the candidate products instead of every image in the store.
+      const imgs=relatedIds.length?(await db.productImage.findMany({where:{productId:{in:relatedIds}},orderBy:{sortOrder:"asc"}})):[];
       const first=new Map<string,string>();
       for(const im of imgs as any[])if(im?.url&&!first.has(im.productId))first.set(im.productId,im.url);
       related=(others as any[]).filter(o=>o.id!==p.id&&((Array.isArray(o.variants)&&o.variants.length>0)?o.variants.some((v:any)=>Number(v.stock)>0):Number(o.stock)>0)).slice(0,5).map(o=>{
@@ -45,7 +45,7 @@ export default async function ProductDetails({params}:{params:Promise<{slug:stri
   const totalStock=Array.isArray((p as any).variants)&&p.variants.length?p.variants.reduce((n:number,v:any)=>n+Math.max(0,Number(v.stock)||0),0):Number(p.stock||0);
   const inStock=totalStock>0;
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({ "@context":"https://schema.org","@type":"Product",name:p.name,description:p.description||undefined,sku:p.sku,image:p.images.map(i=>i.url),category:p.category?.name,offers:{"@type":"Offer",price:effective,currency:"BDT",availability:inStock?"https://schema.org/InStock":"https://schema.org/OutOfStock"}}).replace(/</g,"\\u003c")}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({ "@context":"https://schema.org","@type":"Product",name:p.name,description:p.description||undefined,sku:p.sku,image:p.images.map(i=>i.url),category:p.category?.name,url:"/products/"+encodeURIComponent(p.slug),...(rating.n?{aggregateRating:{"@type":"AggregateRating",ratingValue:Number((rating.sum/rating.n).toFixed(1)),reviewCount:rating.n}}:{}),offers:{"@type":"Offer",price:effective,priceCurrency:"BDT",currency:"BDT",itemCondition:"https://schema.org/NewCondition",availability:inStock?"https://schema.org/InStock":"https://schema.org/OutOfStock"}}).replace(/</g,"\\u003c")}}/>
     <StoreHeader/>
     <main id="main-content" className="pg">
       <nav className="pg-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><Icon name="chevronRight" size={14}/><Link href="/products">Products</Link>{p.category&&<><Icon name="chevronRight" size={14}/><Link href={"/products?category="+p.category.slug}>{p.category.name}</Link></>}<Icon name="chevronRight" size={14}/><b>{p.name}</b></nav>

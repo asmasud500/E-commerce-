@@ -15,6 +15,9 @@ export const dynamic="force-dynamic";
 const num=(v:any)=>v==null||v===""?null:Number(v);
 const time=(v:any)=>{const t=new Date(v?.toDate?.()??v).getTime();return Number.isFinite(t)?t:0};
 
+// Ratings and sold counts only decorate cards, so a short per-isolate cache keeps the home page fast.
+let statsCache:{key:string;at:number;reviews:any[];paidOrders:any[];orderItems:any[]}|null=null;
+
 async function loadHome(){
   let categories:any[]=[],products:any[]=[],images:any[]=[],banners:any[]=[],flashSales:any[]=[],settings:any={};
   try{settings=await db.storeSetting.findUnique({where:{id:"store"}})||{}}catch(error){console.error("Home store settings error:",error instanceof Error?error.message:String(error));}
@@ -47,11 +50,17 @@ async function loadHome(){
   }catch(error){console.error("Home banners error:",error instanceof Error?error.message:String(error));}
   // Ratings and sales only decorate the cards, so a failure here must not break the page.
   try{
-    [reviews,paidOrders,orderItems]=await Promise.all([
-      Promise.all(productBatches.map(ids=>db.review.findMany({where:{approved:true,productId:{in:ids}}}))).then(rows=>rows.flat()),
-      db.order.findMany({where:{paymentStatus:"PAID"},select:{id:true}}),
-      Promise.all(productBatches.map(ids=>db.orderItem.findMany({where:{productId:{in:ids}}}))).then(rows=>rows.flat())
-    ]);
+    const key=productIds.join(",");
+    if(statsCache&&statsCache.key===key&&Date.now()-statsCache.at<60_000){
+      ({reviews,paidOrders,orderItems}=statsCache);
+    }else{
+      [reviews,paidOrders,orderItems]=await Promise.all([
+        Promise.all(productBatches.map(ids=>db.review.findMany({where:{approved:true,productId:{in:ids}}}))).then(rows=>rows.flat()),
+        db.order.findMany({where:{paymentStatus:"PAID"},select:{id:true}}),
+        Promise.all(productBatches.map(ids=>db.orderItem.findMany({where:{productId:{in:ids}}}))).then(rows=>rows.flat())
+      ]);
+      statsCache={key,at:Date.now(),reviews,paidOrders,orderItems};
+    }
   }catch(error){
     console.error("Home stats error:",error instanceof Error?error.message:String(error));
   }
@@ -134,6 +143,7 @@ export default async function Home(){
   return (
     <>
       <StoreHeader categories={categories.map((c:any)=>({name:c.name,slug:c.slug}))}/>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization",name:String(settings.storeName||"MART Store"),description:settings.tagline||undefined,sameAs:[settings.facebookUrl,settings.instagramUrl,settings.youtubeUrl].filter((u:any)=>typeof u==="string"&&/^https:\/\//.test(u))},{"@type":"WebSite",name:String(settings.storeName||"MART Store"),potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:"/products?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}).replace(/</g,"\\u003c")}}/>
       <main id="main-content" className="hp">
         <h1 className="sr-only">{settings.seoTitle||settings.storeName||"Store"}: online shopping</h1>
 
