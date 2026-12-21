@@ -47,37 +47,41 @@ export default function StoreHeader({categories}:{categories?:Cat[]}){
     <style>{`:root{--store-brand:${brandColor};--store-accent:${accentColor}}`}</style>
     {announcement&&<div className="sh-announcement"><span aria-hidden="true">✦</span>{announcement}</div>}
     <header className="sh">
-      <div className="sh-in">
-        <Link href="/" className="sh-logo" aria-label={`${storeName} home`}>{logoUrl&&<img className="sh-logo-image" src={logoUrl} alt="" /> }<span className="sh-logo-name">{storeName}</span>{!logoUrl&&<span className="sh-logo-dot">.</span>}</Link>
-        <form action="/products" method="get" role="search" className="sh-search">
-          <select name="category" defaultValue="" aria-label="Search category">
-            <option value="">All categories</option>
-            {cats.map(c=><option key={c.slug} value={c.slug}>{c.name}</option>)}
-          </select>
-          <input name="q" type="search" placeholder={searchPlaceholder} aria-label="Search products" autoComplete="off"/>
-          <button type="submit" aria-label="Search"><Icon name="search" size={18}/><span>Find products</span></button>
-        </form>
-        <nav className="sh-actions" aria-label="Account and bag">
-          <Link href="/track" className="sh-act" aria-label="Track orders"><Icon name="truck" size={22}/><span>Orders</span></Link>
-          <Link href="/account" className="sh-act" aria-label="Account"><Icon name="user" size={22}/><span>Profile</span></Link>
-          <Link href="/wishlist" className="sh-act" aria-label="Saved items"><Icon name="heart" size={22}/><span>Saved</span></Link>
-          <Link href="/cart" className="sh-act" aria-label={count?`Bag, ${count} items`:"Bag"}>
-            <Icon name="bag" size={22}/><span>Bag</span>
-            {count>0&&<b className="sh-badge">{count>99?"99+":count}</b>}
-          </Link>
-        </nav>
+      <div className="sh-top">
+        <div className="sh-top-in">
+          <Link href="/" className="sh-logo" aria-label={`${storeName} home`}>{logoUrl&&<img className="sh-logo-image" src={logoUrl} alt="" /> }<span className="sh-logo-name">{storeName}</span>{!logoUrl&&<span className="sh-logo-dot">.</span>}</Link>
+          <nav className="sh-pills" aria-label="Main navigation">
+            <Link href="/">Home</Link>
+            <Link href="/products">Shop</Link>
+            <Link href="/products?featured=true">{featuredLabel}</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+        </div>
+      </div>
+      <div className="sh-bar">
+        <div className="sh-in">
+          <Link href="/products" className="sh-catbtn"><Icon name="menu" size={18}/><span>Shop by Category</span></Link>
+          <form action="/products" method="get" role="search" className="sh-search">
+            <select name="category" defaultValue="" aria-label="Search category">
+              <option value="">All categories</option>
+              {cats.map(c=><option key={c.slug} value={c.slug}>{c.name}</option>)}
+            </select>
+            <input name="q" type="search" placeholder={searchPlaceholder} aria-label="Search products" autoComplete="off"/>
+            <button type="submit" aria-label="Search"><Icon name="search" size={18}/><span>Search</span></button>
+          </form>
+          <nav className="sh-actions" aria-label="Account and cart">
+            <Link href="/track" className="sh-act" aria-label="Track orders"><Icon name="truck" size={20}/><span>Orders</span></Link>
+            <Link href="/wishlist" className="sh-act" aria-label="Saved items"><Icon name="heart" size={20}/><span>Saved</span></Link>
+            <Link href="/account" className="sh-act sh-act-account" aria-label="Account"><Icon name="user" size={20}/><span>Account</span></Link>
+            <Link href="/cart" className="sh-act sh-act-cart" aria-label={count?`Cart, ${count} items`:"Cart"}>
+              <Icon name="bag" size={18}/><span>Cart</span>
+              <b className="sh-badge">{count>99?"99+":count}</b>
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
-    <nav className="sh-subnav" aria-label="Main shopping navigation">
-      <div className="sh-subnav-in">
-        <Link href="/products" className="sh-all-cats"><Icon name="menu" size={17}/> Browse</Link>
-        <Link href="/products?featured=true">{featuredLabel}</Link>
-        <Link href="/products">{arrivalsLabel}</Link>
-        <Link href="/products">{dealsLabel}</Link>
-        <span className="sh-subnav-spacer"/>
-        <span className="sh-delivery"><Icon name="mapPin" size={15}/> {deliveryNotice}</span>
-      </div>
-    </nav>
     <StoreAiAssistant />
     </>
   );
