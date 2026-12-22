@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root{--bg:#f5f5f7;--surface:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--brand:#131921;--accent:#ff6801;--accent-2:#e25b00;--success:#059669;--danger:#dc2626;--radius:18px;--shadow:0 10px 35px rgba(15,23,42,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button,input,select,textarea{font:inherit}button{cursor:pointer}main{min-height:100vh}nav{align-items:center;gap:20px}input,select,textarea{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:12px 14px;outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,104,1,.1)}button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:11px 16px;font-weight:600;transition:.2s}button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.08)}a[style*="background"],button[style*="background"]{border:none!important;font-weight:700;box-shadow:0 8px 22px rgba(17,24,39,.12);transition:.2s}a[style*="background"]:hover,button[style*="background"]:hover{transform:translateY(-2px);opacity:.94}article{box-shadow:var(--shadow);border-color:var(--line)!important;transition:.25s}article:hover{transform:translateY(-4px);box-shadow:0 18px 45px rgba(15,23,42,.11)}article img{display:block;background:#f1f5f9}h1,h2,h3{letter-spacing:-.035em;line-height:1.08}h1{font-weight:800}small{color:var(--muted)}s{color:#9ca3af}p{color:#4b5563}section{position:relative}
@@ -4530,87 +4530,105 @@ body:not(:has(.admin-layout)) .pc-search{border-radius:999px}
 body:not(:has(.admin-layout)) .sh-search{overflow:hidden;padding-right:0}
 body:not(:has(.admin-layout)) .sh-search button{margin:4px 4px 4px 0!important;border-radius:999px!important}
 
-/* ===== Modern retail layer: white two-row header, dark hero, card benefits (admin untouched) ===== */
+/* ===== Alpine layer (ported from the Kaldor AI Studio design): dark nav, glacier accent, mono details. Admin untouched. ===== */
 body:not(:has(.admin-layout)){
-  --disp:Poppins,"Hind Siliguri",Inter,ui-sans-serif,system-ui,sans-serif;
-  --mr-ink:#262626;--mr-muted:#6d6d6d;--mr-line:#e5e7eb;--mr-bar:#f5f6f8;--mr-radius:10px;
-  --pm-bg:#fff;--pm-ink:var(--mr-ink);--pm-line:var(--mr-line);--pm-soft:#f5f6f8;
-  background:#fff;color:var(--mr-ink);font-family:"DM Sans","Hind Siliguri",Inter,ui-sans-serif,system-ui,sans-serif
+  --disp:Outfit,"Hind Siliguri",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  --al-950:#090d12;--al-900:#0e1319;--al-850:#141b23;--al-800:#1c2530;--al-700:#293544;--al-400:#7f8f9f;--al-300:#a6b4c2;--al-100:#e8edf2;--al-50:#f5f7f9;
+  --gl-400:#56a5d1;--gl-500:#2c7da8;--gl-600:#1d648b;--al-line:#e5eaf0;--al-line2:#d4dce4;
+  --pm-bg:#fff;--pm-ink:var(--al-950);--pm-line:var(--al-line);--pm-soft:var(--al-50);
+  background:#fff;color:var(--al-900);font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased
 }
-body:not(:has(.admin-layout)) :is(h1,h2,h3,.hp-stage-title,.hp-price strong,.pd-price strong,.checkout-total strong){font-family:var(--disp);font-weight:700;letter-spacing:-.02em}
-/* header: row 1 logo + pill nav, row 2 category / search / account / cart */
-body:not(:has(.admin-layout)) .sh{background:#fff;border-bottom:0;box-shadow:none;position:sticky;top:0;z-index:50;backdrop-filter:none}
-body:not(:has(.admin-layout)) .sh-top{border-bottom:1px solid var(--mr-line);background:#fff}
-body:not(:has(.admin-layout)) .sh-top-in{max-width:1440px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-body:not(:has(.admin-layout)) .sh-top .sh-logo{color:var(--mr-ink)!important;font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.03em}
-body:not(:has(.admin-layout)) .sh-top .sh-logo-name{color:var(--mr-ink)!important}
-body:not(:has(.admin-layout)) .sh-pills{display:flex;align-items:center;gap:4px}
-body:not(:has(.admin-layout)) .sh-pills a{padding:8px 16px;border-radius:999px;font-weight:500;font-size:15px;color:var(--mr-muted)}
-body:not(:has(.admin-layout)) .sh-pills a:hover{background:#f1f2f4;color:var(--mr-ink)}
-body:not(:has(.admin-layout)) .sh-bar{background:var(--mr-bar);border-bottom:1px solid var(--mr-line)}
-body:not(:has(.admin-layout)) .sh-bar .sh-in{max-width:1440px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
-body:not(:has(.admin-layout)) .sh-catbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;background:#fff;border:1px solid var(--mr-line);border-radius:8px;font-weight:600;font-size:14px;color:var(--mr-ink);white-space:nowrap}
-body:not(:has(.admin-layout)) .sh-bar .sh-search{flex:1;min-width:0;height:46px;display:flex;align-items:center;background:#fff;border:1px solid var(--mr-line);border-radius:8px;overflow:hidden;padding:0;max-width:none}
-body:not(:has(.admin-layout)) .sh-bar .sh-search select{border:0;border-right:1px solid var(--mr-line);border-radius:0;background:transparent;height:100%;max-width:170px;font-size:14px;color:var(--mr-muted);padding:0 12px}
-body:not(:has(.admin-layout)) .sh-bar .sh-search input{flex:1;min-width:0;border:0;border-radius:0;box-shadow:none;height:100%;padding:0 14px;font-size:15px}
-body:not(:has(.admin-layout)) .sh-bar .sh-search button{margin:0!important;height:100%;border-radius:0!important;border:0!important;background:var(--mr-ink)!important;color:#fff!important;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;box-shadow:none}
-body:not(:has(.admin-layout)) .sh-bar .sh-actions{display:flex;align-items:center;gap:6px}
-body:not(:has(.admin-layout)) .sh-bar .sh-act{display:inline-flex;flex-direction:row;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--mr-ink);position:relative}
-body:not(:has(.admin-layout)) .sh-bar .sh-act:hover{background:#fff;color:var(--mr-ink)}
-body:not(:has(.admin-layout)) .sh-bar .sh-act-cart{background:var(--mr-ink);color:#fff;padding:0 16px;margin-left:6px}
-body:not(:has(.admin-layout)) .sh-bar .sh-act-cart:hover{background:#000;color:#fff}
-body:not(:has(.admin-layout)) .sh-bar .sh-badge{position:static;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#fff;color:var(--mr-ink);font-size:12px;font-weight:700}
+body:not(:has(.admin-layout)) ::selection{background:rgba(44,125,168,.28)}
+body:not(:has(.admin-layout)) :is(h1,h2,h3,.hp-stage-title,.checkout-total strong){font-family:var(--disp);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+body:not(:has(.admin-layout)) :is(.hp-price strong,.pd-price strong,.cart-summary strong,.checkout-summary-row strong){font-family:var(--mono);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--al-950)}
+/* announcement + nav */
+body:not(:has(.admin-layout)) .sh-announcement{background:var(--al-850);color:var(--al-300);font-family:var(--mono);font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+body:not(:has(.admin-layout)) .sh{position:sticky;top:0;z-index:50;background:var(--al-950);border:0;box-shadow:none;backdrop-filter:none}
+body:not(:has(.admin-layout)) .sh-top{background:var(--al-950);border-bottom:1px solid rgba(255,255,255,.1)}
+body:not(:has(.admin-layout)) .sh-top-in{max-width:1320px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+body:not(:has(.admin-layout)) .sh-top .sh-logo,body:not(:has(.admin-layout)) .sh-top .sh-logo-name{color:#fff!important;font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:-.02em}
+body:not(:has(.admin-layout)) .sh-logo-dot{color:var(--gl-400)}
+body:not(:has(.admin-layout)) .sh-pills{display:flex;align-items:center;gap:32px}
+body:not(:has(.admin-layout)) .sh-pills a{position:relative;padding:4px 0;font-size:14px;font-weight:500;color:var(--al-300);border-radius:0;background:none}
+body:not(:has(.admin-layout)) .sh-pills a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:#fff;transition:width .2s}
+body:not(:has(.admin-layout)) .sh-pills a:hover{color:#fff;background:none}
+body:not(:has(.admin-layout)) .sh-pills a:hover::after{width:100%}
+body:not(:has(.admin-layout)) .sh-bar{background:var(--al-900);border-bottom:1px solid rgba(255,255,255,.08)}
+body:not(:has(.admin-layout)) .sh-bar .sh-in{max-width:1320px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;gap:14px}
+body:not(:has(.admin-layout)) .sh-catbtn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+body:not(:has(.admin-layout)) .sh-catbtn:hover{background:rgba(255,255,255,.08)}
+body:not(:has(.admin-layout)) .sh-bar .sh-search{flex:1;min-width:0;height:42px;display:flex;align-items:center;background:var(--al-850);border:1px solid rgba(255,255,255,.14);border-radius:6px;overflow:hidden;padding:0;max-width:none}
+body:not(:has(.admin-layout)) .sh-bar .sh-search:focus-within{border-color:var(--gl-400);box-shadow:0 0 0 3px rgba(86,165,209,.2)}
+body:not(:has(.admin-layout)) .sh-bar .sh-search select{border:0;border-right:1px solid rgba(255,255,255,.12);border-radius:0;background:transparent;color:var(--al-300);height:100%;max-width:170px;font-size:13px;padding:0 12px}
+body:not(:has(.admin-layout)) .sh-bar .sh-search input{flex:1;min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;height:100%;padding:0 14px;font-size:14px}
+body:not(:has(.admin-layout)) .sh-bar .sh-search input::placeholder{color:var(--al-400)}
+body:not(:has(.admin-layout)) .sh-bar .sh-search button{margin:0!important;height:100%;border:0!important;border-radius:0!important;background:var(--gl-600)!important;color:#fff!important;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;box-shadow:none}
+body:not(:has(.admin-layout)) .sh-bar .sh-search button:hover{background:var(--gl-500)!important}
+body:not(:has(.admin-layout)) .sh-bar .sh-actions{display:flex;align-items:center;gap:4px}
+body:not(:has(.admin-layout)) .sh-bar .sh-act{display:inline-flex;flex-direction:row;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--al-300);position:relative}
+body:not(:has(.admin-layout)) .sh-bar .sh-act:hover{background:rgba(255,255,255,.08);color:#fff}
+body:not(:has(.admin-layout)) .sh-bar .sh-act-cart{background:#fff;color:var(--al-950);font-weight:600;padding:0 14px;margin-left:6px}
+body:not(:has(.admin-layout)) .sh-bar .sh-act-cart:hover{background:var(--al-100);color:var(--al-950)}
+body:not(:has(.admin-layout)) .sh-bar .sh-badge{position:static;display:inline;min-width:0;height:auto;padding:0;background:none;color:var(--al-700);font-family:var(--mono);font-size:12px;font-weight:500}
+body:not(:has(.admin-layout)) .sh-bar .sh-badge::before{content:"("}
+body:not(:has(.admin-layout)) .sh-bar .sh-badge::after{content:")"}
 @media(max-width:1000px){
   body:not(:has(.admin-layout)) .sh-pills{display:none}
-  body:not(:has(.admin-layout)) .sh-bar .sh-in{flex-wrap:wrap;padding:10px 16px}
-  body:not(:has(.admin-layout)) .sh-top-in{height:56px;padding:0 16px}
+  body:not(:has(.admin-layout)) .sh-top-in{height:56px;padding:0 20px}
+  body:not(:has(.admin-layout)) .sh-bar .sh-in{flex-wrap:wrap;padding:10px 20px}
   body:not(:has(.admin-layout)) .sh-bar .sh-search{order:3;flex-basis:100%}
   body:not(:has(.admin-layout)) .sh-catbtn span,body:not(:has(.admin-layout)) .sh-bar .sh-act span{display:none}
   body:not(:has(.admin-layout)) .sh-bar .sh-act-cart span{display:inline}
   body:not(:has(.admin-layout)) .sh-bar .sh-actions{margin-left:auto}
   body:not(:has(.admin-layout)) .sh-bar .sh-search select{display:none}
 }
-/* hero: dark, warm gradient with large display title */
-body:not(:has(.admin-layout)) .hp-stage{background:linear-gradient(100deg,#1f1308 0%,#4a2c0a 45%,color-mix(in srgb,var(--store-accent,#ff6801) 70%,#c28a1a) 100%);color:#fff;border-radius:0;margin:0;max-width:none;min-height:520px;padding:64px max(24px,calc((100vw - 1440px)/2 + 24px));border:0}
-body:not(:has(.admin-layout)) .hp-stage-title{color:#fff;font-size:clamp(38px,5.6vw,72px);font-weight:700;line-height:1.05;max-width:12ch}
-body:not(:has(.admin-layout)) .hp-stage-text{color:rgba(255,255,255,.88);font-size:clamp(16px,1.6vw,20px);max-width:46ch}
-body:not(:has(.admin-layout)) .hp-stage-kicker{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-body:not(:has(.admin-layout)) .hp-stage .hp-btn{background:#fff!important;color:var(--mr-ink)!important;border:0!important;border-radius:8px!important;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;padding:15px 26px}
-body:not(:has(.admin-layout)) .hp-stage .hp-btn:hover{background:#f1f1f1!important}
-body:not(:has(.admin-layout)) .hp-stage .hp-stage-link{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:14px 24px;font-weight:700}
-body:not(:has(.admin-layout)) .hp-stage-pay li{background:rgba(255,255,255,.14);color:#fff;border-radius:999px}
-body:not(:has(.admin-layout)) .hp-stage-img{border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-/* benefits: four white cards with dark icon tiles */
-body:not(:has(.admin-layout)) .hp-benefits{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:16px;max-width:1440px;margin:24px auto 0!important;padding:0 24px!important;border:0}
-body:not(:has(.admin-layout)) .hp-benefit{display:flex;align-items:center;gap:14px;padding:18px!important;background:#fff;border:1px solid var(--mr-line)!important;border-radius:var(--mr-radius);box-shadow:0 1px 2px rgba(0,0,0,.04)}
-body:not(:has(.admin-layout)) .hp-benefit-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:10px;background:var(--mr-ink);color:#fff}
-body:not(:has(.admin-layout)) .hp-benefit strong{font-family:var(--disp);font-size:15px;color:var(--mr-ink)}
-/* cards, buttons, headings */
-body:not(:has(.admin-layout)) .hp-sec-h:not(.hp-tab){border-bottom:1px solid var(--mr-line);padding-bottom:12px}
-body:not(:has(.admin-layout)) .hp-sec-h:not(.hp-tab)::after{background:var(--mr-ink);width:64px;height:2px}
-body:not(:has(.admin-layout)) .hp-more{color:var(--mr-ink);font-weight:600}
-body:not(:has(.admin-layout)) .hp-pc,body:not(:has(.admin-layout)) .hp-fc{border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:none;background:#fff}
-body:not(:has(.admin-layout)) .hp-pc:hover,body:not(:has(.admin-layout)) .hp-fc:hover{border-color:#cfd3d9;box-shadow:0 12px 30px rgba(0,0,0,.08)}
-body:not(:has(.admin-layout)) .hp-price strong,body:not(:has(.admin-layout)) .pd-price strong{color:var(--mr-ink)}
-body:not(:has(.admin-layout)) :is(.hp-btn,.pg-btn:not(.pg-btn-line),.pc-search button){border-radius:8px!important;text-transform:none;letter-spacing:0;font-weight:700;font-size:14px;background:var(--mr-ink)!important;color:#fff!important;border:1px solid var(--mr-ink)!important}
-body:not(:has(.admin-layout)) :is(.hp-btn,.pg-btn:not(.pg-btn-line),.pc-search button):hover{background:#000!important;border-color:#000!important}
-body:not(:has(.admin-layout)) :is(input,select,textarea){border-radius:8px}
-body:not(:has(.admin-layout)) :is(input,select,textarea):focus{border-color:var(--mr-ink);box-shadow:0 0 0 3px rgba(38,38,38,.12)}
-body:not(:has(.admin-layout)) .sf{background:#171717}
-/* ===== Modern retail layer, inner pages: shop, product, cart, checkout, footer ===== */
-body:not(:has(.admin-layout)) .pc-layout{max-width:1440px}
-body:not(:has(.admin-layout)) .pc-side,body:not(:has(.admin-layout)) .pc-tools{background:#fff;border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:none}
-body:not(:has(.admin-layout)) .pc-eyebrow{color:var(--mr-muted);letter-spacing:.12em}
-body:not(:has(.admin-layout)) .pc-side-list a{border-radius:8px;color:var(--mr-ink)}
-body:not(:has(.admin-layout)) .pc-side-list a:hover{background:#f5f6f8}
-body:not(:has(.admin-layout)) .pc-side-list a.on{background:var(--mr-ink);color:#fff}
-body:not(:has(.admin-layout)) .pc-filter-chip{background:#f5f6f8;border:1px solid var(--mr-line);border-radius:999px;color:var(--mr-ink)}
-body:not(:has(.admin-layout)) .pc-clear-filters{color:var(--mr-ink);font-weight:600}
-body:not(:has(.admin-layout)) .pd-card,body:not(:has(.admin-layout)) .pd-details-panel,body:not(:has(.admin-layout)) .cart-item,body:not(:has(.admin-layout)) .checkout-summary,body:not(:has(.admin-layout)) .cart-summary{background:#fff;border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:none}
-body:not(:has(.admin-layout)) .pd-main{border-radius:var(--mr-radius)}
-body:not(:has(.admin-layout)) .pd-perks{border-top:1px solid var(--mr-line)}
-body:not(:has(.admin-layout)) .pd-qty{border:1px solid var(--mr-line);border-radius:8px}
-body:not(:has(.admin-layout)) .checkout-section-number{background:var(--mr-ink);color:#fff}
-body:not(:has(.admin-layout)) .checkout-total strong{font-family:var(--disp)}
-body:not(:has(.admin-layout)) .sf-in h3{font-family:var(--disp);font-weight:600;letter-spacing:0}
+/* hero: alpine night with glacier glow */
+body:not(:has(.admin-layout)) .hp-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 82% 20%,rgba(44,125,168,.42),transparent 60%),radial-gradient(ellipse 50% 60% at 10% 100%,rgba(86,165,209,.14),transparent 70%),var(--al-950);color:#fff;border:0;border-radius:0;margin:0;max-width:none;min-height:560px;padding:88px max(24px,calc((100vw - 1320px)/2 + 40px))}
+body:not(:has(.admin-layout)) .hp-stage-kicker{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gl-400);background:none;padding:0}
+body:not(:has(.admin-layout)) .hp-stage-title{color:#fff;font-size:clamp(40px,5.6vw,76px);line-height:1.04;font-weight:600;max-width:14ch}
+body:not(:has(.admin-layout)) .hp-stage-text{color:var(--al-300);font-size:clamp(16px,1.5vw,19px);line-height:1.6;max-width:50ch}
+body:not(:has(.admin-layout)) .hp-stage .hp-btn{background:#fff!important;color:var(--al-950)!important;border:0!important;border-radius:6px!important;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;padding:14px 24px}
+body:not(:has(.admin-layout)) .hp-stage .hp-btn:hover{background:var(--al-100)!important}
+body:not(:has(.admin-layout)) .hp-stage .hp-stage-link{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:13px 22px;font-weight:600}
+body:not(:has(.admin-layout)) .hp-stage .hp-stage-link:hover{background:rgba(255,255,255,.08)}
+body:not(:has(.admin-layout)) .hp-stage-pay li{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--al-300);border-radius:4px;font-family:var(--mono);font-size:12px}
+body:not(:has(.admin-layout)) .hp-stage-img{border-radius:8px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+/* benefits as hairline spec strip */
+body:not(:has(.admin-layout)) .hp-benefits{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:0;max-width:1320px;margin:0 auto!important;padding:0 40px!important;border:0;border-bottom:1px solid var(--al-line);background:#fff}
+body:not(:has(.admin-layout)) .hp-benefit{display:flex;align-items:center;gap:14px;padding:26px 20px!important;background:none;border:0!important;border-right:1px solid var(--al-line)!important;border-radius:0;box-shadow:none}
+body:not(:has(.admin-layout)) .hp-benefit:last-child{border-right:0!important}
+body:not(:has(.admin-layout)) .hp-benefit-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--al-line2);border-radius:6px;background:var(--al-50);color:var(--gl-600)}
+body:not(:has(.admin-layout)) .hp-benefit strong{font-family:var(--disp);font-size:15px;color:var(--al-950)}
+body:not(:has(.admin-layout)) .hp-benefit small{font-family:var(--mono);font-size:11px;color:var(--al-400)}
+/* sections + cards */
+body:not(:has(.admin-layout)) .hp-sec-h:not(.hp-tab){border-bottom:1px solid var(--al-line);padding-bottom:16px}
+body:not(:has(.admin-layout)) .hp-sec-h:not(.hp-tab)::after{display:none}
+body:not(:has(.admin-layout)) .hp-sec-h h2{font-size:clamp(26px,3vw,40px);color:var(--al-950)}
+body:not(:has(.admin-layout)) .hp-more{font-family:var(--mono);font-size:12px;color:var(--gl-600);font-weight:500}
+body:not(:has(.admin-layout)) .hp-pc,body:not(:has(.admin-layout)) .hp-fc{background:#fff;border:1px solid var(--al-line);border-radius:8px;box-shadow:none;overflow:hidden;transition:transform .2s,border-color .2s}
+body:not(:has(.admin-layout)) .hp-pc:hover,body:not(:has(.admin-layout)) .hp-fc:hover{transform:translateY(-2px);border-color:var(--al-line2);box-shadow:none}
+body:not(:has(.admin-layout)) .hp-pt{font-family:var(--disp);font-weight:600;color:var(--al-950)}
+body:not(:has(.admin-layout)) .hp-pt:hover{color:var(--gl-600)}
+body:not(:has(.admin-layout)) .hp-off,body:not(:has(.admin-layout)) .pd-off{background:var(--al-950);color:#fff;border-radius:4px;font-family:var(--mono);font-size:11px;font-weight:500}
+/* buttons + forms */
+body:not(:has(.admin-layout)) :is(.hp-btn,.pg-btn:not(.pg-btn-line),.pc-search button){border-radius:6px!important;text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;background:var(--al-950)!important;color:#fff!important;border:1px solid var(--al-950)!important}
+body:not(:has(.admin-layout)) :is(.hp-btn,.pg-btn:not(.pg-btn-line),.pc-search button):hover{background:var(--al-800)!important;border-color:var(--al-800)!important}
+body:not(:has(.admin-layout)) :is(.hp-btn-line,.pg-btn-line){background:#fff!important;color:var(--al-950)!important;border:1px solid var(--al-line2)!important}
+body:not(:has(.admin-layout)) :is(input,select,textarea){border-radius:6px;border-color:var(--al-line2)}
+body:not(:has(.admin-layout)) :is(input,select,textarea):focus{border-color:var(--gl-500);box-shadow:0 0 0 3px rgba(44,125,168,.2);outline:0}
+/* shop / product / cart / checkout */
+body:not(:has(.admin-layout)) .pc-side,body:not(:has(.admin-layout)) .pc-tools,body:not(:has(.admin-layout)) .pd-card,body:not(:has(.admin-layout)) .pd-details-panel,body:not(:has(.admin-layout)) .cart-item,body:not(:has(.admin-layout)) .checkout-summary,body:not(:has(.admin-layout)) .cart-summary{background:#fff;border:1px solid var(--al-line);border-radius:8px;box-shadow:none}
+body:not(:has(.admin-layout)) .pc-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--al-400)}
+body:not(:has(.admin-layout)) .pc-side-list a{border-radius:6px;color:var(--al-900)}
+body:not(:has(.admin-layout)) .pc-side-list a:hover{background:var(--al-50)}
+body:not(:has(.admin-layout)) .pc-side-list a.on{background:var(--al-950);color:#fff}
+body:not(:has(.admin-layout)) .pc-filter-chip{background:var(--al-50);border:1px solid var(--al-line2);border-radius:6px;color:var(--al-900);font-family:var(--mono);font-size:12px}
+body:not(:has(.admin-layout)) .pc-clear-filters{color:var(--gl-600);font-weight:600}
+body:not(:has(.admin-layout)) .pd-qty{border:1px solid var(--al-line2);border-radius:6px}
+body:not(:has(.admin-layout)) .pd-perks{border-top:1px solid var(--al-line)}
+body:not(:has(.admin-layout)) .checkout-section-number{background:var(--al-950);color:#fff;font-family:var(--mono)}
+/* footer */
+body:not(:has(.admin-layout)) .sf{background:var(--al-950);color:var(--al-300)}
+body:not(:has(.admin-layout)) .sf-in h3{font-family:var(--disp);font-weight:600;color:#fff;letter-spacing:0}
 body:not(:has(.admin-layout)) .sf-in a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){body:not(:has(.admin-layout)) *{transition:none!important}}
