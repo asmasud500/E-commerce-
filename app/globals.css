@@ -4597,3 +4597,20 @@ body:not(:has(.admin-layout)) :is(.hp-btn,.pg-btn:not(.pg-btn-line),.pc-search b
 body:not(:has(.admin-layout)) :is(input,select,textarea){border-radius:8px}
 body:not(:has(.admin-layout)) :is(input,select,textarea):focus{border-color:var(--mr-ink);box-shadow:0 0 0 3px rgba(38,38,38,.12)}
 body:not(:has(.admin-layout)) .sf{background:#171717}
+/* ===== Modern retail layer, inner pages: shop, product, cart, checkout, footer ===== */
+body:not(:has(.admin-layout)) .pc-layout{max-width:1440px}
+body:not(:has(.admin-layout)) .pc-side,body:not(:has(.admin-layout)) .pc-tools{background:#fff;border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:none}
+body:not(:has(.admin-layout)) .pc-eyebrow{color:var(--mr-muted);letter-spacing:.12em}
+body:not(:has(.admin-layout)) .pc-side-list a{border-radius:8px;color:var(--mr-ink)}
+body:not(:has(.admin-layout)) .pc-side-list a:hover{background:#f5f6f8}
+body:not(:has(.admin-layout)) .pc-side-list a.on{background:var(--mr-ink);color:#fff}
+body:not(:has(.admin-layout)) .pc-filter-chip{background:#f5f6f8;border:1px solid var(--mr-line);border-radius:999px;color:var(--mr-ink)}
+body:not(:has(.admin-layout)) .pc-clear-filters{color:var(--mr-ink);font-weight:600}
+body:not(:has(.admin-layout)) .pd-card,body:not(:has(.admin-layout)) .pd-details-panel,body:not(:has(.admin-layout)) .cart-item,body:not(:has(.admin-layout)) .checkout-summary,body:not(:has(.admin-layout)) .cart-summary{background:#fff;border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:none}
+body:not(:has(.admin-layout)) .pd-main{border-radius:var(--mr-radius)}
+body:not(:has(.admin-layout)) .pd-perks{border-top:1px solid var(--mr-line)}
+body:not(:has(.admin-layout)) .pd-qty{border:1px solid var(--mr-line);border-radius:8px}
+body:not(:has(.admin-layout)) .checkout-section-number{background:var(--mr-ink);color:#fff}
+body:not(:has(.admin-layout)) .checkout-total strong{font-family:var(--disp)}
+body:not(:has(.admin-layout)) .sf-in h3{font-family:var(--disp);font-weight:600;letter-spacing:0}
+body:not(:has(.admin-layout)) .sf-in a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
