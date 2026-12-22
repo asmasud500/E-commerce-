@@ -1,0 +1,22 @@
+name: Wipe store data
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DELETE-ALL-MART-DATA to permanently erase every Firestore document
+        required: true
+permissions:
+  contents: read
+jobs:
+  wipe:
+    if: ${{ inputs.confirm == 'DELETE-ALL-MART-DATA' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/wipe-firestore.mjs
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
