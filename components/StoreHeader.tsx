@@ -56,6 +56,7 @@ export default function StoreHeader({categories}:{categories?:Cat[]}){
             <Link href="/products?featured=true">{featuredLabel}</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
+            <a href="/kaldor/">Kaldor</a>
           </nav>
         </div>
       </div>
